@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 блоков практики — разряд III. Обучалка электромонтёра</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="blocks.css">
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="index.html">← Карта пути</a> / <a href="r3.html">Разряд III</a> / 10 блоков практики</div>
+<h1>10 блоков практики</h1>
+<div id="progbar" style="font:600 14px system-ui;color:var(--mut);margin:2px 0 14px"></div>
+<p class="lead">Разряд III — это уже цех, а не квартира: кабельные линии до 10 кВ, силовые трансформаторы тока и напряжения, релейная защита, РУ 6–10 кВ. Здесь каждая ошибка стоит денег или человека, поэтому каждый блок — с нормой и с вопросом «почему так, а не иначе».</p>
+<div class="intro">
+<strong>Зачем этот маршрут:</strong> после 10 блоков ты переходишь от «могу повторить» к «могу подключить сам под присмотром» — это уровень, с которого начинается допуск к работам в РУ напряжением до 1000 В и выше.
+<div class="k"><span>🔌 Кабельные линии</span><span>🧲 Трансформаторы тока</span><span>⚙️ Релейная защита</span><span>🗄️ РУ 6–10 кВ</span><span>🔋 Конденсаторные установки</span><span>📉 Компенсация реактива</span><span>🧷 Приборы учёта</span><span>📚 Чтение схем</span></div>
+</div>
+
+<!-- КОНТЕНТ_БЛОКОВ -->
+
+<details class="blk" id="c1" open>
+<summary><div class="num">1</div><div class="ttl">Кабельная линия 6–10 кВ — от барабана до муфты<small>Задание: уметь проложить, закрепить, соединить и опрессовать кабель среднего напряжения; знать, чем концевая муфта отличается от соединительной и зачем в каждом конце — «елочка» под изоляцией.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Кабель СРН (среднего напряжения, бронированный, с промасленной бумажной изоляцией) — основа цеха. Проложил на расстоянии, закрепил хомутами с прокладками, разместил «елочки» — разделку по ступеням изолфольги — и смонтировал муфту: концевую в конце линии, соединительную при стыке двух кабелей. Ошибка в ступенях = пробой на землю.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Разделка кабельной муфты: елочки, экран, муфта">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Правильная «елочка» — ключ к муфте СРН</text>
+  <path d="M 40 200 L 40 60 L 90 60" fill="none" stroke="#8c5a00" stroke-width="4"/>
+  <path d="M 40 180 L 40 90 L 140 90" fill="none" stroke="#c96a00" stroke-width="6"/>
+  <path d="M 40 160 L 40 120 L 190 120" fill="none" stroke="#e0b356" stroke-width="8"/>
+  <path d="M 40 140 L 40 150 L 240 150" fill="none" stroke="#a7a7a7" stroke-width="10"/>
+  <text x="260" y="180" font-size="12" fill="#555">4. пленка-экран,</text>
+  <text x="260" y="198" font-size="12" fill="#555">обжата медной лентой</text>
+  <text x="260" y="155" font-size="12" fill="#555">3. изоляция ПБ</text>
+  <text x="260" y="130" font-size="12" fill="#555">2. полупроводящий слой</text>
+  <text x="260" y="108" font-size="12" fill="#555">1. жила</text>
+  <rect x="380" y="60" width="180" height="140" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="400" y="90" font-size="13" font-weight="700" fill="#d9480f">Концевая муфта</text>
+  <text x="400" y="115" font-size="12" fill="#555">уплотнение, уровни</text>
+  <text x="400" y="133" font-size="12" fill="#555">разделки по ключу</text>
+  <text x="400" y="160" font-size="12" fill="#555">+ заземление чехла</text>
+  <text x="30" y="220" font-size="12" fill="#555">ступени: жила → ППС → изоляция → экран. длина ступени — по инструкции завода изготовителя.</text>
+</svg>
+<div class="rule"><b>Главные враги кабельной линии СРН:</b> влага в муфте (пробой через месяц), резкий перегиб (минимальный радиус — по таблице 10–15 диаметров), броня без заземления (искрение по броне). Концевая разрядка обязательна: без «елочки» поле концентрируется в одном месте и пробивает изоляцию.</div>
+<div class="vid">🎬 Как делается на заводе: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Кабельная муфта 10 кВ: пошаговая разделка»</a></div>
+<div class="tools"><span>муфта конц./соед.</span><span>перчатки диэлектрические</span><span>лента ПВХ/самосклеивающаяся</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="10"> Объясняю разницу концевой и соединительной муфты</label><label><input type="checkbox" data-xp="10"> Знаю, зачем нужны «елочки» и экран</label><label><input type="checkbox" data-xp="10"> Умею назвать радиус изгиба для кабеля 10 кВ по таблице</label></div>
+<p class="gost">Норма: ПУЭ гл. 2.3 (кабельные линии), инструкция завода-изготовителя муфты</p>
+</div>
+</details>
+
+<details class="blk" id="c2">
+<summary><div class="num">2</div><div class="ttl">Трансформатор тока — почему обмотка нельзя разомкнуть<small>Задание: уметь включить ТТ в схему защиты и учёта, понять вторичную нагрузку, пометить зажимы И1/И2 и понять: разомкнутая вторичная обмотка — это наведённое высокое напряжение и поражение.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Трансформатор тока понижает большой ток в измеримый: 1000 А → 5 А на вторичной обмотке. Вторичная обмотка работает <b>всегда замкнутой</b> — на реле, прибор или закорачивающее устройство. Разомкнул цепь при полном токе первички — во вторичке возникает сотни–тысячи вольт. Класс точности (0,5 / 0,5S / 10P) и номинальная вторичная нагрузка в Ом — то, что проверяют приёмщики.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Схема включения трансформатора тока в защиту">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">ТТ: первичка в разрыв фазы, вторичка — в реле и приборы</text>
+  <line x1="120" y1="70" x2="120" y2="210" stroke="#b8860b" stroke-width="6"/>
+  <text x="95" y="60" font-size="13" fill="#555">L 1000 А</text>
+  <circle cx="120" cy="140" r="45" fill="none" stroke="#111" stroke-width="3"/>
+  <text x="95" y="145" font-size="12" fill="#111">ТТ</text>
+  <line x1="155" y1="160" x2="230" y2="160" stroke="#d9480f" stroke-width="3"/>
+  <text x="165" y="150" font-size="12" fill="#d9480f">И1 →</text>
+  <rect x="230" y="110" width="120" height="55" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="255" y="142" font-size="13" font-weight="700" fill="#d9480f">Реле защиты</text>
+  <line x1="290" y1="110" x2="290" y2="80" stroke="#111" stroke-width="3"/>
+  <rect x="370" y="140" width="120" height="50" rx="8" fill="#f1f1f1" stroke="#999"/>
+  <text x="385" y="170" font-size="12" fill="#333">Амперметр</text>
+  <line x1="350" y1="165" x2="370" y2="165" stroke="#111" stroke-width="3"/>
+  <text x="520" y="90" font-size="13" fill="#555">И2 → на</text>
+  <text x="520" y="110" font-size="13" fill="#555">корпус/земля</text>
+  <text x="520" y="130" font-size="13" fill="#555">в ОДНОЙ точке!</text>
+  <text x="520" y="160" font-size="12" fill="#555">размыкание вторички</text>
+  <text x="520" y="178" font-size="12" fill="#555">опасно для жизни</text>
+  <line x1="290" y1="80" x2="290" y2="165" stroke="#111" stroke-width="3"/>
+</svg>
+<div class="rule"><b>Три правила ТТ на монтаже:</b> 1) вторичка заземляется в одной точке — обычно на клемме И2; 2) при снятии прибора — сначала закороти вторичку (испытательный блок ТСЗ), потом снимай; 3) полярность И1/И2 на всех фазах одинаковая — иначе защита отработает наоборот или не отработает вовсе.</div>
+<div class="vid">🎬 Почему нельзя размыкать: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Трансформатор тока: подключение и опасность разомкнутой вторички»</a></div>
+<div class="tools"><span>испытательный блок ТСЗ</span><span>мультиметр</span><span>клеммник ТТ</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Знаю полярность И1/И2 и порядок снятия прибора</label><label><input type="checkbox" data-xp="10"> Объясняю разницу классов точности 0,5S и 10P</label><label><input type="checkbox" data-xp="10"> Понимаю, зачем вторичка заземляется в одной точке</label></div>
+<p class="gost">Норма: ПУЭ гл. 3.4 (вторичные цепи), ГОСТ Р МЭК 61869-2 (ТТ), ПТЭЭП гл. 3.3</p>
+</div>
+</details>
+
+<details class="blk" id="c3">
+<summary><div class="num">3</div><div class="ttl">Релейная защита — «мозг» линии, который работает за миллисекунды<small>Задание: уметь читать схему МТЗ (максимальная токовая защита); понимать, что такое уставка, выдержка времени и селективность; знать, чем МТЗ отличается от АПВ и АВР.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Каждая силовая линия защищена комплектом реле. <b>МТЗ</b> — ловит больший ток (перегрузка, КЗ), <b>АПВ</b> — сам включает обратно после срабатывания (искрогасители, птицы, ветер), <b>АВР</b> — переводит нагрузку на резервный ввод. Главное понятие — <b>селективность</b>: при КЗ должен отключиться ближайший к нему автомат, а не вводной — иначе гаснет половина цеха из-за одной линии.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="График селективности МТЗ по времени">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <line x1="70" y1="200" x2="680" y2="200" stroke="#666" stroke-width="2"/>
+  <line x1="70" y1="200" x2="70" y2="40" stroke="#666" stroke-width="2"/>
+  <text x="230" y="225" font-size="13" fill="#555">ток (кратность к уставке)</text>
+  <text x="20" y="45" font-size="13" fill="#555">время</text>
+  <path d="M 80 200 L 110 130 L 130 130 L 160 130 L 160 200" fill="none" stroke="#1971c2" stroke-width="3"/>
+  <text x="165" y="145" font-size="12" fill="#1971c2">МТЗ №1 (ввод)</text>
+  <text x="165" y="163" font-size="11" fill="#1971c2">уставка 10 А, выдержка 0,5 с</text>
+  <path d="M 260 200 L 290 140 L 310 140 L 340 140 L 340 200" fill="none" stroke="#d9480f" stroke-width="3"/>
+  <text x="345" y="155" font-size="12" fill="#d9480f">МТЗ №2 (фидер)</text>
+  <text x="345" y="173" font-size="11" fill="#d9480f">уставка 5 А, выдержка 0,2 с</text>
+  <path d="M 440 200 L 470 155 L 490 155 L 520 155 L 520 200" fill="none" stroke="#2f9e44" stroke-width="3"/>
+  <text x="525" y="170" font-size="12" fill="#2f9e44">МТЗ №3 (двигатель)</text>
+  <text x="525" y="188" font-size="11" fill="#2f9e44">уставка 3 А, выдержка 0,05 с</text>
+  <text x="100" y="60" font-size="12" fill="#555">ступенька 1 срабатывает раньше, чем 2 — так достигается селективность</text>
+</svg>
+<div class="rule"><b>Ошибка новичка, стоящая целого цеха:</b> путать уставки — поставить двигателю ту же уставку, что у ввода. При КЗ на двигателе отключается вводной. Реле настраивают по карте уставок (заводской документ), без карты и без наряда-допуска к реле не лезут.</div>
+<div class="vid">🎬 Как проверяют работу защиты: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Проверка МТЗ: уставка, выдержка, селективность»</a></div>
+<div class="tools"><span>карта уставок</span><span>вторичные цепи</span><span>испытательный блок</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Объясняю, что такое селективность, на своём примере</label><label><input type="checkbox" data-xp="15"> Знаю, чем МТЗ отличается от АПВ и АВР</label><label><input type="checkbox" data-xp="10"> Понимаю, зачем реле нужна карта уставок</label></div>
+<p class="gost">Норма: ПУЭ гл. 3.2 (защиты), ПТЭЭП (селективность), СТО энергосистемы по МТЗ</p>
+</div>
+</details>
+
+<details class="blk" id="c4">
+<summary><div class="num">4</div><div class="ttl">Распределительное устройство 6–10 кВ — порядок жизни внутри<small>Задание: уметь обслуживать ячейки РУ: выключатель, разъединитель, выдвижной элемент, запирающие устройства; знать порядок операций «включил — отключил — заземлил» и запрет «нельзя на ходу».</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Ячейка РУ (РУ-6/10 кВ) — это выключатель (гасит дугу), разъединитель (видимый разрыв, но не гасит дугу), трансформаторы тока/напряжения и приборы. Операционный порядок железный: <b>отключить выключатель → выкатить/открыть разъединитель → проверить отсутствие напряжения → наложить заземление</b>. Обратный порядок — только в обратной последовательности. Заземлительные ножи в некоторых ячейках запираются на замок с выключателем.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Однолинейная схема ячейки РУ с порядком операций">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <line x1="60" y1="70" x2="60" y2="200" stroke="#b8860b" stroke-width="5"/>
+  <line x1="130" y1="70" x2="130" y2="200" stroke="#1971c2" stroke-width="5"/>
+  <line x1="200" y1="70" x2="200" y2="200" stroke="#2f9e44" stroke-width="5"/>
+  <text x="30" y="60" font-size="11" fill="#555">шин</text>
+  <rect x="90" y="100" width="80" height="24" rx="3" fill="none" stroke="#111" stroke-width="2"/>
+  <line x1="110" y1="100" x2="110" y2="124" stroke="#111" stroke-width="2"/>
+  <text x="95" y="145" font-size="11" fill="#111">QS</text>
+  <text x="190" y="145" font-size="11" fill="#111">QF</text>
+  <rect x="160" y="100" width="80" height="24" rx="3" fill="none" stroke="#111" stroke-width="2"/>
+  <line x1="200" y1="100" x2="200" y2="124" stroke="#111" stroke-width="2"/>
+  <text x="60" y="190" font-size="12" fill="#555">шин</text>
+  <rect x="280" y="85" width="110" height="55" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="295" y="118" font-size="12" font-weight="700" fill="#d9480f">Кабель / фидер</text>
+  <line x1="240" y1="112" x2="280" y2="112" stroke="#111" stroke-width="3"/>
+  <circle cx="480" cy="60" r="22" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text x="470" y="66" font-size="18" font-weight="800" fill="#d9480f">1</text>
+  <text x="510" y="60" font-size="12" fill="#555">отключил QF</text>
+  <circle cx="480" cy="95" r="22" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text x="470" y="101" font-size="18" font-weight="800" fill="#d9480f">2</text>
+  <text x="510" y="95" font-size="12" fill="#555">выдвинул тележку /</text>
+  <text x="510" y="112" font-size="12" fill="#555">открыл QS</text>
+  <circle cx="480" cy="145" r="22" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text x="470" y="151" font-size="18" font-weight="800" fill="#d9480f">3</text>
+  <text x="510" y="145" font-size="12" fill="#555">проверил</text>
+  <text x="510" y="162" font-size="12" fill="#555">отсутствие U</text>
+  <circle cx="480" cy="195" r="22" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text x="470" y="201" font-size="18" font-weight="800" fill="#d9480f">4</text>
+  <text x="510" y="195" font-size="12" fill="#555">наложил заземление</text>
+  <text x="510" y="212" font-size="12" fill="#555">+ плакат «Не включать»</text>
+  <text x="300" y="200" font-size="12" fill="#555">разъединитель — только после выключателя!</text>
+</svg>
+<div class="rule"><b>Разъединитель нельзя отключать под нагрузкой</b> — только после выключателя, иначе дуга не гаснёт и ударит по соседним фазам. Заземляющие ножи включают только после проверки отсутствия напряжения указателем. Всё — по бланку переключений: порядок операций читается из бланка, как по маршруту, а не по памяти.</div>
+<div class="vid">🎬 Порядок переключений в ячейке: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Бланк переключений: операции в ячейке РУ 10 кВ»</a></div>
+<div class="tools"><span>указатель напряжения</span><span>бланк переключений</span><span>плакаты и замки</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Называю порядок операций «в ремонт» без подсказки</label><label><input type="checkbox" data-xp="15"> Объясняю, чем разъединитель отличается от выключателя</label><label><input type="checkbox" data-xp="10"> Знаю, зачем операции идут по бланку, а не по памяти</label></div>
+<p class="gost">Норма: ПТЭЭП гл. 4 (оперативный режим), ПУЭ гл. 4.2 (РУ), «Правила технической эксплуатации РУ»</p>
+</div>
+</details>
+
+<details class="blk" id="c5">
+<summary><div class="num">5</div><div class="ttl">Конденсаторная установка — «фабрика» компенсации реактивной мощности<small>Задание: уметь обслуживать КУ: секции конденсаторов, контакторы, разрядные резисторы, защита от сверхтока и несимметрии; понимать, зачем конденсаторы разряжают перед каждым включением.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Конденсаторная установка (КУ 0,4 кВ) в цеху — ряды конденсаторных банок по 2–3 ступеням, включаемых контакторами по показаниям регулятора cos φ. Конденсатор — как пружина: накапливает заряд и отдаёт его мгновенно. После отключения он остаётся заряженным — и если сразу включить обратно, получишь ударный ток. Поэтому в каждой секции стоят <b>разрядные резисторы</b> — они разряжают конденсатор за секунды.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Схема конденсаторной установки с секциями">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <line x1="60" y1="70" x2="60" y2="200" stroke="#b8860b" stroke-width="5"/>
+  <line x1="130" y1="70" x2="130" y2="200" stroke="#1971c2" stroke-width="5"/>
+  <text x="30" y="60" font-size="11" fill="#555">сеть 0,4 кВ</text>
+  <rect x="55" y="90" width="80" height="24" rx="3" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="100" y="120" font-size="11" fill="#111">QF</text>
+  <circle cx="160" cy="150" r="24" fill="none" stroke="#111" stroke-width="2"/>
+  <path d="M 148 138 L 172 162 M 148 162 L 172 138" stroke="#111" stroke-width="2"/>
+  <text x="145" y="195" font-size="11" fill="#111">C1 C2 C3</text>
+  <line x1="60" y1="102" x2="136" y2="102" stroke="#111" stroke-width="3"/>
+  <line x1="184" y1="102" x2="220" y2="102" stroke="#111" stroke-width="3"/>
+  <rect x="220" y="82" width="120" height="42" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="235" y="108" font-size="12" font-weight="700" fill="#d9480f">Секция 1</text>
+  <rect x="220" y="140" width="120" height="42" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="235" y="166" font-size="12" font-weight="700" fill="#d9480f">Секция 2</text>
+  <rect x="220" y="30" width="120" height="34" rx="6" fill="#f1f1f1" stroke="#999"/>
+  <text x="230" y="52" font-size="12" fill="#333">Регулятор cos φ</text>
+  <line x1="280" y1="82" x2="280" y2="64" stroke="#111" stroke-width="2"/>
+  <text x="360" y="100" font-size="12" fill="#555">контактор ступени +</text>
+  <text x="360" y="118" font-size="12" fill="#555">разрядной резистор</text>
+  <text x="360" y="160" font-size="12" fill="#555">защита: сверхток,</text>
+  <text x="360" y="178" font-size="12" fill="#555">несимметрия, перегрев</text>
+</svg>
+<div class="rule"><b>Две смерти конденсатора:</b> 1) повторное включение сразу после отключения без разряда — ударной ток; 2) перенапряжение выше 1,1 Uном — перегрев и вздутие. Поэтому: после снятия напряжения КУ включается не ранее чем через время разряда (обычно 3–5 минут), а в помещении КУ — вентиляция и температура ≤ 40 °C.</div>
+<div class="vid">🎬 Как работает КУ: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Компенсация реактивной мощности: КУ и регулятор cos φ»</a></div>
+<div class="tools"><span>контакторы</span><span>регулятор cos φ</span><span>разрядные резисторы</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Объясняю, зачем КУ разрядные резисторы и пауза перед включением</label><label><input type="checkbox" data-xp="10"> Знаю три защиты секции КУ</label><label><input type="checkbox" data-xp="10"> Понимаю, зачем цеху компенсация реактива — в деньгах</label></div>
+<p class="gost">Норма: ПУЭ гл. 5.6 (конденсаторные установки), РТН (регламент по КУ)</p>
+</div>
+</details>
+
+<details class="blk" id="c6">
+<summary><div class="num">6</div><div class="ttl">Компенсация реактивной мощности — зачем цех платит за «воздух»<small>Задание: уметь считать cos φ и объяснять экономику: полный ток, активная и реактивная мощность, тарифная скидка/надбавка; понимать, почему один плохой cos φ стоит цеху тысяч рублей в месяц.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Двигатели и трансформаторы тянут не только «полезный» ток (активный), но и «магнитный» (реактивный) — он гонится туда-обратно и греет провода, но не даёт работы. Отношение полезной мощности к полной — <b>cos φ</b>. Энергосбыт платит/штрафует по нему: ниже нормы — надбавка к счёту. Компенсация конденсаторами поднимает cos φ с 0,7 до 0,95+ — и она окупается за месяцы.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Треугольник мощностей и эффект компенсации">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <line x1="60" y1="200" x2="600" y2="200" stroke="#666" stroke-width="2"/>
+  <line x1="60" y1="200" x2="60" y2="40" stroke="#666" stroke-width="2"/>
+  <line x1="60" y1="200" x2="330" y2="200" stroke="#1971c2" stroke-width="4"/>
+  <text x="180" y="222" font-size="13" fill="#1971c2">P активная, кВт</text>
+  <line x1="330" y1="200" x2="330" y2="70" stroke="#2f9e44" stroke-width="4"/>
+  <text x="345" y="140" font-size="13" fill="#2f9e44">Q реактивная,</text>
+  <text x="345" y="158" font-size="13" fill="#2f9e44">кvar (платим за неё)</text>
+  <line x1="60" y1="200" x2="330" y2="70" stroke="#d9480f" stroke-width="4"/>
+  <text x="140" y="120" font-size="13" fill="#d9480f">S полная, кВ·А</text>
+  <text x="60" y="60" font-size="12" fill="#555">cos φ = P / S — сколько из полной мощности полезно</text>
+  <line x1="330" y1="70" x2="500" y2="70" stroke="#555" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="330" y1="70" x2="330" y2="140" stroke="#2f9e44" stroke-width="3"/>
+  <line x1="330" y1="140" x2="500" y2="140" stroke="#2f9e44" stroke-width="3"/>
+  <text x="345" y="185" font-size="12" fill="#2f9e44">Qc компенсированная</text>
+  <text x="60" y="230" font-size="12" fill="#555">после компенсации: угол меньше, S ближе к P — провода греются меньше</text>
+</svg>
+<div class="rule"><b>Арифметика цеха:</b> 1000 кВт нагрузки при cos φ 0,7 — полная мощность 1430 кВ·А, и сверху надбавка. При cos φ 0,95 — 1050 кВ·А. Разница — это и лишний нагрев кабелей, и деньги энергосбыту. Регулятор КУ сам считает, сколько секций включать — но настроить его должен электромонтёр III разряда.</div>
+<div class="vid">🎬 Почему штрафуют: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Реактивная мощность и её компенсация: деньги цеха»</a></div>
+<div class="tools"><span>регулятор cos φ</span><span>анализатор сети</span><span>карта уставок КУ</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Объясняю связь cos φ и счёта за электричество на своём цехе</label><label><input type="checkbox" data-xp="10"> Понимаю разницу кВт, кvar и кВ·А</label><label><input type="checkbox" data-xp="10"> Могу назвать целевую cos φ цеха</label></div>
+<p class="gost">Норма: Постановление Правительства РФ № 890 (методика по cos φ), ПУЭ гл. 5.6, «Основы энергосбережения»</p>
+</div>
+</details>
+
+<details class="blk" id="c7">
+<summary><div class="num">7</div><div class="ttl">Частотный пуск двигателя — плавность вместо удара<small>Задание: уметь подключить частотный преобразователь (ПЧ) к двигателю и понять главное: ПЧ меняет частоту — меняется скорость; тормозные резисторы, экранированный кабель, гармоники в сети, и почему обычный контактор на выходе ПЧ — ошибка.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Частотный преобразователь берёт сеть 380 В, выпрямляет, снова собирает — но уже с меняющейся частотой. Двигателю 50 Гц полная скорость, 25 Гц — половина. Это даёт плавный пуск без удара по ремню и возможность точной скорости у вентиляторов и конвейеров. Но у ПЧ свои правила: кабель до двигателя экранированный, на выходе нельзя ставить контактор под нагрузкой, торможение либо рекуперацией, либо тормозным резистором.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Структурная схема частотного преобразователя">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <rect x="30" y="90" width="100" height="50" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="45" y="120" font-size="14" font-weight="700" fill="#d9480f">Сеть 380 В</text>
+  <rect x="160" y="90" width="90" height="50" rx="6" fill="#f1f1f1" stroke="#999"/>
+  <text x="172" y="120" font-size="12" fill="#333">Выпрямитель</text>
+  <rect x="280" y="90" width="110" height="50" rx="6" fill="#f1f1f1" stroke="#999"/>
+  <text x="295" y="120" font-size="12" fill="#333">Звено DC (шина)</text>
+  <rect x="420" y="90" width="90" height="50" rx="6" fill="#f1f1f1" stroke="#999"/>
+  <text x="428" y="120" font-size="12" fill="#333">Инвертор</text>
+  <rect x="540" y="90" width="130" height="50" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="560" y="120" font-size="13" font-weight="700" fill="#d9480f">Мотор</text>
+  <path d="M 130 115 L 160 115 M 250 115 L 280 115 M 390 115 L 420 115 M 510 115 L 540 115" stroke="#111" stroke-width="3" fill="none"/>
+  <text x="180" y="170" font-size="12" fill="#555">кабель от сети — обычный</text>
+  <text x="440" y="170" font-size="12" fill="#555">кабель к мотору — ЭКРАНИРОВАННЫЙ!</text>
+  <text x="60" y="200" font-size="12" fill="#555">50 Гц → 2750 об/мин</text>
+  <text x="60" y="218" font-size="12" fill="#555">25 Гц → ~1350 об/мин</text>
+  <text x="330" y="200" font-size="12" fill="#555">торможение: рекуперация или тормозной резистор</text>
+</svg>
+<div class="rule"><b>Три ошибки с ПЧ:</b> 1) между ПЧ и мотором — обычный кабель (экранирование обязательно: без него индустриальные помехи уходят в сеть и в соседние реле); 2) контактор на выходе ПЧ под нагрузкой — дуга при отключении жжёт ключи; 3) клемма заземления ПЧ не соединена с шиной PE — по корпусу идёт ток утечки (это опасно и ломает реле).</div>
+<div class="vid">🎬 ПЧ за 10 минут: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Частотный преобразователь: структура, кабель, торможение»</a></div>
+<div class="tools"><span>экранированный кабель</span><span>тормозной резистор</span><span>клемма PE</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Объясняю, как ПЧ меняет скорость двигателя</label><label><input type="checkbox" data-xp="15"> Знаю три правила кабеля и заземления на выходе ПЧ</label><label><input type="checkbox" data-xp="10"> Понимаю, зачем тормозной резистор и когда нужен</label></div>
+<p class="gost">Норма: руководство по эксплуатации ПЧ (Мitsubishi/Danfoss), ПУЭ гл. 7.3, ГОСТ Р МЭК 61439 (помехи)</p>
+</div>
+</details>
+
+<details class="blk" id="c8">
+<summary><div class="num">8</div><div class="ttl">Приборы учёта — к кому приходит энергетик с поверкой<small>Задание: уметь подключить счётчик прямого и полукосвенного включения, понимать трансформаторы включения, коэффициент трансформации, пломбу и поверку; делить активную и реактивную энергию по показаниям.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Счётчик напрямую (до 100 А) включается на кабель, свыше — <b>полукосвенно</b>: его токовые катушки висят на трансформаторах тока (0→5 А), катушки напряжения — на трансформаторах напряжения. Показания тогда умножают на <b>коэффициент трансформации</b> Кт (например, 40) — иначе счётчик «не увидит» половину энергии цеха.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Схема включения счётчика полукосвенно через трансформаторы тока">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <line x1="60" y1="70" x2="60" y2="200" stroke="#b8860b" stroke-width="5"/>
+  <line x1="120" y1="70" x2="120" y2="200" stroke="#1971c2" stroke-width="5"/>
+  <text x="35" y="60" font-size="11" fill="#555">L</text>
+  <text x="112" y="60" font-size="11" fill="#555">N</text>
+  <circle cx="90" cy="110" r="26" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="78" y="115" font-size="11" fill="#111">ТТ</text>
+  <rect x="170" y="80" width="110" height="60" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="185" y="105" font-size="14" font-weight="800" fill="#d9480f">Счётчик</text>
+  <text x="182" y="128" font-size="11" fill="#555">Актив + Реактив</text>
+  <line x1="60" y1="110" x2="64" y2="110" stroke="#111" stroke-width="3"/>
+  <line x1="116" y1="110" x2="170" y2="110" stroke="#111" stroke-width="3"/>
+  <line x1="120" y1="200" x2="120" y2="110" stroke="#1971c2" stroke-width="3"/>
+  <line x1="225" y1="80" x2="225" y2="55" stroke="#111" stroke-width="2"/>
+  <rect x="290" y="40" width="180" height="50" rx="6" fill="#f1f1f1" stroke="#999"/>
+  <text x="300" y="70" font-size="12" fill="#333">ТН (трансформатор</text>
+  <text x="300" y="86" font-size="12" fill="#333">напряжения) 10/0,1 кВ</text>
+  <line x1="290" y1="55" x2="280" y2="55" stroke="#111" stroke-width="2"/>
+  <line x1="280" y1="55" x2="280" y2="95" stroke="#111" stroke-width="2"/>
+  <line x1="280" y1="95" x2="290" y2="95" stroke="#111" stroke-width="2"/>
+  <text x="300" y="130" font-size="12" fill="#555">Кт = Ic1/Ic2 = 1000/5 = 200</text>
+  <text x="300" y="150" font-size="12" fill="#555">учёт = показания × Кт</text>
+  <text x="300" y="185" font-size="12" fill="#555">пломба энергетика,</text>
+  <text x="300" y="203" font-size="12" fill="#555">поверка — не чаще/реже срока</text>
+</svg>
+<div class="rule"><b>Без коэффициента — бюджетная катастрофа:</b> счётчик фиксирует 5 А на вторичке, а в сети идут 1000 А — разница в 200 раз = та самая «кража у себя», из-за которой цех получает недопонимание с энергосбытом. Ввод в эксплуатацию: правильность включения фаз, полярность, целостность пломбы, надёжность клемм.</div>
+<div class="vid">🎬 Как включают: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Счётчик: прямое и полукосвенное включение»</a></div>
+<div class="tools"><span>ТТ 1000/5</span><span>ТН 10/0,1</span><span>пломбиратор</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Объясняю, чем прямое включение отличается от полукосвенного</label><label><input type="checkbox" data-xp="15"> Считаю Кт и понимаю, как перевести показания в кВт·ч</label><label><input type="checkbox" data-xp="10"> Знаю, зачем пломба и поверка счётчика</label></div>
+<p class="gost">Норма: ПУЭ гл. 3.4 (учёт), ГОСТ Р 52320 (счётчики), инструкция по учёту электроэнергии</p>
+</div>
+</details>
+
+<details class="blk" id="c9">
+<summary><div class="num">9</div><div class="ttl">Чтение схемы цеха — найти любую цепь за минуту<small>Задание: уметь читать принципиальную схему щита/РУ: обозначения аппаратов, номера цепей, логику «от шины — через аппарат — к потребителю»; отличать схему однолинейную от принципиальной; находить себя в паспорте щита.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Схема — язык электромонтёра. Ты читаешь не «про устройство», а «откуда приходит, куда уходит». Однолинейная схема — карта: шины, ячейки, кабели, мощные линии. Принципиальная — деталь: каждая цепь со своим номером (101, 102…), каждый контакт, каждая катушка. По номеру цепи можно найти её в паспорте щита, в журнале, в бланке.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Однолинейная схема и обозначения на ней">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Как читать: шина → аппарат с номером ячейки → линия с маркой кабеля</text>
+  <rect x="40" y="70" width="600" height="16" fill="#b8860b"/>
+  <text x="40" y="105" font-size="13" fill="#555">Шина 10 кВ, СШ-1</text>
+  <line x1="120" y1="86" x2="120" y2="150" stroke="#111" stroke-width="3"/>
+  <rect x="100" y="120" width="40" height="20" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="112" y="165" font-size="12" fill="#111">Q1</text>
+  <rect x="100" y="180" width="40" height="18" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="112" y="212" font-size="12" fill="#111">F1</text>
+  <text x="70" y="230" font-size="11" fill="#555">схема защиты F1 → ячейка Q1 → линия</text>
+  <line x1="300" y1="86" x2="300" y2="150" stroke="#111" stroke-width="3"/>
+  <rect x="280" y="120" width="40" height="20" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="292" y="165" font-size="12" fill="#111">Q2</text>
+  <rect x="280" y="180" width="40" height="18" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="292" y="212" font-size="12" fill="#111">F2</text>
+  <line x1="480" y1="86" x2="480" y2="150" stroke="#111" stroke-width="3"/>
+  <rect x="460" y="120" width="40" height="20" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="472" y="165" font-size="12" fill="#111">Q3</text>
+  <rect x="460" y="180" width="40" height="18" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="472" y="212" font-size="12" fill="#111">F3</text>
+  <text x="500" y="130" font-size="12" fill="#555">АСБ-3×70</text>
+  <text x="500" y="148" font-size="12" fill="#555">кабель АСБ</text>
+  <text x="500" y="166" font-size="12" fill="#555">3 жилы × 70 мм²</text>
+</svg>
+<div class="rule"><b>Главное правило чтения схем:</b> всегда идёшь «слева направо» — шина → аппарат с обозначением → линия с маркой кабеля → нагрузка. Ориентиры на любой схеме: номера цепей возле проводов, обозначения ячеек, легенда (список обозначений). Не нашёл цепь по номеру в журнале — спрашивай по номеру, не «про провод там».</div>
+<div class="vid">🎬 Как читают схемы: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Чтение однолинейных и принципиальных схем цеха»</a></div>
+<div class="tools"><span>паспорт щита</span><span>журнал цепей</span><span>бланк переключений</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Нахожу цепь на схеме по номеру и объясняю, откуда идёт</label><label><input type="checkbox" data-xp="10"> Различаю однолинейную и принципиальную схему</label><label><input type="checkbox" data-xp="15"> Расшифровываю марку кабеля АСБ-3×70 (3 жилы, 70 мм²)</label></div>
+<p class="gost">Норма: ГОСТ 2.701 (схемы), ЕСКД, ПУЭ гл. 3.1</p>
+</div>
+</details>
+
+<details class="blk" id="c10">
+<summary><div class="num">10</div><div class="ttl">Допуск к РУ — цена ошибки выше, чем где угодно<small>Задание: уметь оформить работу в РУ: группа по электробезопасности (для электротехнического персонала — IV или выше), наряд-допуск, плакаты, запирающие устройства, порядок «в ремонт» и «в работу»; знать, что руководство оперативных переключений — закон.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Для работ в РУ до и выше 1000 В у электромонтёра должна быть <b>группа IV</b> (подготовка, проверка), а переключения и допуск — по наряду. Всё, что связано с работой «руками» в ячейке: оперативный персонал отключает и заземляет, монтёр работает — или выполняет роль допускающего с ответственным за электробезопасность. Закон — правила эксплуатации электроустановок потребителей (ПЭЭП) и ПТЭЭП.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Схема наряда-допуска и плакатов">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Работа в РУ: ни одного движения без этих четырёх вещей</text>
+  <rect x="30" y="60" width="150" height="60" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="45" y="85" font-size="12" font-weight="700" fill="#d9480f">1. Группа ЭБ</text>
+  <text x="45" y="105" font-size="11" fill="#555">IV — подготовка</text>
+  <text x="45" y="120" font-size="11" fill="#555">+ проверка знаний</text>
+  <rect x="200" y="60" width="150" height="60" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="215" y="85" font-size="12" font-weight="700" fill="#d9480f">2. Наряд-допуск</text>
+  <text x="215" y="105" font-size="11" fill="#555">номер, состав,</text>
+  <text x="215" y="120" font-size="11" fill="#555">место работы, время</text>
+  <rect x="370" y="60" width="150" height="60" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="385" y="85" font-size="12" font-weight="700" fill="#d9480f">3. Плакаты</text>
+  <text x="385" y="105" font-size="11" fill="#555">«Не включать.</text>
+  <text x="385" y="120" font-size="11" fill="#555">Работают люди»</text>
+  <rect x="540" y="60" width="150" height="60" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="555" y="85" font-size="12" font-weight="700" fill="#d9480f">4. Заземление</text>
+  <text x="555" y="105" font-size="11" fill="#555">наложено и</text>
+  <text x="555" y="120" font-size="11" fill="#555">проверено</text>
+  <text x="30" y="150" font-size="13" fill="#555">Порядок сдачи в смену: инструктаж → допуск → работа → снятие плаката → включение по бланку</text>
+  <text x="30" y="185" font-size="13" fill="#555">Ответственный за электробезопасность назначается по приказу — не «сам себя назначь»</text>
+  <text x="30" y="210" font-size="13" fill="#555">Нарушение — нарушение правил эксплуатации, а не «плохой порядок»: последствия — травма и ответственность</text>
+</svg>
+<div class="rule"><b>Финал обучения разряда III:</b> подготовься и сдай проверку знаний по электробезопасности (IV группа) — это и разрешение работать в РУ до 1000 В и выше. Материалы заводские: инструкции ЦХ-330, аттестационная комиссия по электробезопасности — всё, что нужно, в отделе Катин или в отделе охраны труда.</div>
+<div class="vid">🎬 Оформление работ: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Наряд-допуск, плакаты, заземление: правила работы в РУ»</a></div>
+<div class="tools"><span>бланк наряда</span><span>плакаты</span><span>заземляющие ножи</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Называю все четыре пункта допуска к работе в РУ</label><label><input type="checkbox" data-xp="15"> Знаю разницу групп III и IV по электробезопасности</label><label><input type="checkbox" data-xp="15"> Понимаю, кто назначается ответственным за ЭБ по приказу</label></div>
+<p class="gost">Норма: ПУЭ гл. 1.2 (ЭБ), ПТЭЭП гл. 5 (организация работ), ПОТ РМ-016, приказ завода по ЭБ</p>
+</div>
+</details>
+
+<div class="nav-next">
+<a class="btn" href="game.html#r3">🎓 Экзамен III разряда — проверить себя</a>
+<a class="btn ghost" href="index.html">← Карта пути</a>
+</div>
+
+<!-- КОНТЕНТ_БЛОКОВ -->
+</div>
+<script src="blocks.js"></script>
+</body>
+</html>
