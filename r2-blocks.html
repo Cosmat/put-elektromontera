@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 блоков практики — разряд II. Обучалка электромонтёра</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.blocks{max-width:820px;margin:0 auto;padding:0 14px 60px}
+.intro{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:16px 0}
+.k{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.k span{background:rgba(217,72,15,.14);border:1px solid rgba(217,72,15,.4);color:#d9480f;border-radius:8px;padding:3px 9px;font:600 12px/1.4 system-ui}
+.blk{background:var(--card);border:1px solid var(--border);border-radius:16px;margin:18px 0;overflow:hidden}
+.blk summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.blk summary::-webkit-details-marker{display:none}
+.num{flex:0 0 40px;height:40px;border-radius:12px;background:#d9480f;color:#fff;font:800 18px/40px system-ui;text-align:center}
+.ttl{font:800 19px/1.25 system-ui;color:var(--fg)}
+.ttl small{display:block;font:500 13px/1.4 system-ui;color:var(--mut);margin-top:4px}
+.body{padding:0 18px 18px}
+.open-mark{margin-left:auto;color:var(--mut);font-size:13px;align-self:center}
+.blk[open] .open-mark{display:none}
+.blk[open] .body{padding:0 18px 18px;border-top:1px solid var(--border)}
+.blk[open] .open-mark::after{content:"▲"}
+.blk:not([open]) .open-mark::after{content:"▼"}
+svg{display:block;max-width:100%;height:auto;margin:14px auto;background:#fff;border:1px solid var(--border);border-radius:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+figure{margin:0;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+figure svg{margin:0;border:0;border-radius:0}
+figcaption{font:500 13px/1.35 system-ui;color:var(--mut);padding:8px 10px;border-top:1px solid var(--border)}
+p,.body li{font:500 15px/1.55 system-ui;color:var(--fg)}
+.body ul{margin:8px 0 8px 18px;padding:0}
+.body li{margin:5px 0}
+.rule{background:rgba(217,72,15,.08);border-left:4px solid #d9480f;border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font:600 14px/1.5 system-ui}
+.vid{border-left:4px solid #1971c2;background:rgba(25,113,194,.08);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font:500 14px/1.5 system-ui}
+.vid a{color:#1971c2;font-weight:700;text-decoration:none}
+.vid a:hover{text-decoration:underline}
+.gost{font:700 13px/1.4 system-ui;color:var(--mut);margin:14px 0 4px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tools span{border:1px solid var(--border);border-radius:8px;padding:3px 8px;font:600 12px system-ui;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.chk{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:10px 0}
+.chk label{display:flex;gap:9px;align-items:flex-start;font:500 14px/1.45 system-ui;color:var(--fg);cursor:pointer;margin:6px 0}
+.chk input{accent-color:#d9480f;margin-top:3px;flex:0 0 auto}
+.nav-next{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="index.html">← Карта пути</a> / <a href="r2.html">Разряд II</a> / 8 блоков практики</div>
+<h1>8 блоков практики</h1>
+<p class="lead">Здесь — то, что электромонтёр II разряда делает руками каждый день. Каждый блок: задание, схема, правила и короткое видео. Отмечай чекбоксами — прогресс сохраняется в этой же вкладке (хранится только для страницы разряда II — вводи имя в игре, и прогресс пойдёт в твой профиль XP).</p>
+<div class="intro">
+<strong>Зачем этот маршрут:</strong> после 8 блоков ты работаешь по распоряждению без подсказок — готов к этапу 3 (практика на рабочем месте с наставником) и к контрольным викторинам разряда II.
+<div class="k"><span>⚡ Разводка и опрессовка</span><span>🔌 Подключение ЭП</span><span>🔦 Освещение</span><span>🛡️ Заземление</span><span>🧰 Щитовые сборки</span><span>📏 Приборы</span><span>🧾 Испытания</span><span>⚠️ Безопасность</span></div>
+</div>
+
+<!-- КОНТЕНТ_БЛОКОВ -->
+
+<details class="blk" id="b1" open>
+<summary><div class="num">1</div><div class="ttl">Закон Ома на пальцах — и считать умею, и не спалить<small>Задание: уяснить связь U–I–R так, чтобы любой расчёт щита/участка делать в голове за 30 секунд. Без него любая цепь — угадайка.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Три формулы закрывают 90 % ежедневных расчётов электромонтёра: <b>I = U / R</b> (ток по напряжению и сопротивлению), <b>U = I · R</b> (падение напряжения на участке), <b>P = U · I</b> (мощность). Запомни не буквы, а смысл: <b>напряжение — это напор, ток — поток, сопротивление — узость трубы</b>. Сузил трубу (взял сечение меньше) — при том же напоре потечёт сильнее, и труба греется.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Треугольник закона Ома и водная аналогия">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Треугольник Ома — закрыл две величины, увидел третью</text>
+  <text x="30" y="80" font-size="30" font-weight="800" fill="#111">U = I · R</text>
+  <text x="260" y="80" font-size="30" font-weight="800" fill="#111">I = U / R</text>
+  <text x="470" y="80" font-size="30" font-weight="800" fill="#111">R = U / I</text>
+  <text x="30" y="125" font-size="14" fill="#555">U — напряжение, В (напор)</text>
+  <text x="30" y="145" font-size="14" fill="#555">I — ток, А (поток)</text>
+  <text x="30" y="165" font-size="14" fill="#555">R — сопротивление, Ом (узость трубы)</text>
+  <line x1="30" y1="180" x2="690" y2="180" stroke="#e1e1e1"/>
+  <text x="30" y="208" font-size="13" fill="#555">Аналогия: широкий шланг (медь) против узкого (тонкий провод) — при одном давлении воды (напряжении) ток и нагрев разные.</text>
+</svg>
+<div class="rule"><b>Правило раскладки на объекте:</b> длинная линия = большое сечение. Посчитал ток нагрузки — серия ВВГнг-LS 3×2,5 держит 25 А (бытовой сценарий, монтаж скрытый), 4 мм² — 30 А. Занизил сечение — греется изоляция, «уходит» автомат не по нагрузке, а по нагреву соседей в кабель-канале.</div>
+<div class="vid">🎬 Короткое объяснение: <a href="https://youtu.be/HcMVxK3Z7UY" target="_blank" rel="noopener">«Закон Ома за 6 минут» (АйТьюнс, на пальцах)</a></div>
+<div class="tools"><span>калькулятор в телефоне</span><span>справочник сечения-ток</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="10"> Считаю ток по мощности без подсказок: 220 В, 2 кВт → I ≈ ?</label><label><input type="checkbox" data-xp="10"> Понимаю, почему длинная линия берёт с запасом сечения</label><label><input type="checkbox" data-xp="10"> Могу назвать допустимый ток для ВВГнг-LS 3×2,5 и 3×4</label></div>
+<p class="gost">Норма: СП 256.1325800.2016 (электроустановки жилых и общественных зданий), ПУЭ гл. 1.3, 1.3.12 (падение напряжения)</p>
+</div>
+</details>
+
+<details class="blk" id="b2">
+<summary><div class="num">2</div><div class="ttl">Заземление и защита — почему автомат «не всегда спасает»<small>Задание: уяснить два уровня защиты — от короткого замыкания (автомат) и от поражения током при пробое на корпус (УЗО/дифавтомат + PE). Главный блок безопасности.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Дифференциальная защита сравнивает ток в фазе и в нейтрали: утекло на землю через человека — баланс нарушился милиамперами — УЗО обесточивает за доли секунды. Автомат такого не умеет: он ловит только перегрузку и КЗ, где ток огромен. Поэтому <b>в розеточных сетях жилья обязательны УЗО/дифавтоматы</b>, а в электропроводке есть <b>PE (заземляющий) провод</b>, соединённый с корпусом прибора.</p>
+<svg viewBox="0 0 720 260" width="100%" role="img" aria-label="Схема УЗО: пробой на корпус и отключение">
+  <rect x="10" y="10" width="700" height="240" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <line x1="120" y1="60" x2="120" y2="220" stroke="#111" stroke-width="3"/>
+  <circle cx="120" cy="60" r="8" fill="none" stroke="#111" stroke-width="3"/>
+  <text x="40" y="48" font-size="14" fill="#555">L (фаза)</text>
+  <line x1="180" y1="60" x2="180" y2="220" stroke="#111" stroke-width="3"/>
+  <circle cx="180" cy="60" r="8" fill="none" stroke="#111" stroke-width="3"/>
+  <text x="155" y="48" font-size="14" fill="#555">N</text>
+  <rect x="90" y="90" width="120" height="55" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="115" y="122" font-size="16" font-weight="800" fill="#d9480f">УЗО</text>
+  <text x="85" y="165" font-size="12" fill="#555">сравнивает ток L и N</text>
+  <rect x="300" y="80" width="110" height="110" rx="8" fill="#f1f1f1" stroke="#999"/>
+  <text x="318" y="125" font-size="14" fill="#333">Корпус</text>
+  <text x="322" y="145" font-size="14" fill="#333">прибора</text>
+  <path d="M 410 200 L 470 200 L 470 60" fill="none" stroke="#e8590c" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="420" y="225" font-size="13" fill="#e8590c" font-weight="700">пробой изоляции на корпус</text>
+  <text x="465" y="50" font-size="13" fill="#e8590c" font-weight="700">ток утекает через PE</text>
+  <ellipse cx="250" cy="140" rx="120" ry="80" fill="none" stroke="#1971c2" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="235" y="90" font-size="12" fill="#1971c2">L ≠ N — УЗО сработало</text>
+  <text x="530" y="120" font-size="13" fill="#555">Человек касается</text>
+  <text x="530" y="140" font-size="13" fill="#555">корпуса — не</text>
+  <text x="530" y="160" font-size="13" fill="#555">потрясает: ток</text>
+  <text x="530" y="180" font-size="13" fill="#555">ушёл по PE</text>
+</svg>
+<div class="rule"><b>Три ошибки новичка, которые убивают смысл УЗО:</b> 1) PE вставлен в ту же клемму N или перепутан с N в розетке — УЗО молчит или срабатывает «на ровном»; 2) групповое УЗО перепутало токи разных квартир через общий N — ставить линию с отдельным N; 3) кнопка «Тест» не нажата при вводе в эксплуатацию — проверка обязательна, механизм должен отключить.</div>
+<div class="vid">🎬 Как работает и проверяется УЗО: <a href="https://youtu.be/9nRzA0ejXgY" target="_blank" rel="noopener">«УЗО — принцип работы и подключение за 8 минут»</a></div>
+<div class="tools"><span>дифавтомат 30 мА</span><span>прибор для проверки УЗО 10–300 мА</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="10"> Различаю роли автомата и УЗО и когда какой</label><label><input type="checkbox" data-xp="10"> Знаю три места, где чаще всего путают N и PE</label><label><input type="checkbox" data-xp="10"> Проверил кнопку «Тест» на любом доступном УЗО</label></div>
+<p class="gost">Норма: ПУЭ гл. 7.1 (УЗО 10–30 мА), ГОСТ Р 51326.1–51328 (УЗО), СП 256.1325800.2016</p>
+</div>
+</details>
+
+<details class="blk" id="b3">
+<summary><div class="num">3</div><div class="ttl">Разделка и опрессовка — соединение, которое не вспыхнет<small>Задание: уметь снять изоляцию, обжать гильзой, поставить клемму или колодку и герметично изолировать. Скрутка с изолентой — источник пожаров; по нормам её в разборных цепях быть не должно.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Настоящее соединение — <b>механическое</b> (клемма, колодка WAGO, болт с шайбой) или <b>опаянное/опрессованное</b> (гильза ГПМ, наконечник НШВ). Что важно у каждого способа: площадь контакта, момент затяжки, изоляция восстановлена. Что делает электромонтёр II разряда своими руками — именно эти соединения на всех участках.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Эталоны соединений: клемма, опрессованная гильза, колодка">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Три доброкачественных соединения — что должно выглядеть правильно</text>
+  <rect x="30" y="70" width="200" height="140" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="50" y="95" font-size="13" font-weight="700" fill="#333">1. Клеммник/колодка</text>
+  <line x1="60" y1="120" x2="190" y2="120" stroke="#b8860b" stroke-width="8"/>
+  <line x1="60" y1="160" x2="190" y2="160" stroke="#666" stroke-width="8"/>
+  <circle cx="125" cy="140" r="10" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="60" y="195" font-size="12" fill="#555">болт + пружинная шайба</text>
+  <rect x="260" y="70" width="200" height="140" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="280" y="95" font-size="13" font-weight="700" fill="#333">2. Опрессовка ГПМ</text>
+  <rect x="300" y="120" width="130" height="22" rx="6" fill="#d9480f"/>
+  <rect x="300" y="155" width="130" height="18" rx="6" fill="#b8860b"/>
+  <text x="300" y="185" font-size="12" fill="#555">гильза + пресс клещи</text>
+  <text x="280" y="205" font-size="12" fill="#555">+ ТУТ 2 слой (термоусадка)</text>
+  <rect x="490" y="70" width="200" height="140" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="510" y="95" font-size="13" font-weight="700" fill="#333">3. Пайка/обжим НШВ</text>
+  <path d="M 510 130 L 670 130" stroke="#b8860b" stroke-width="10"/>
+  <path d="M 520 130 L 520 150 M 545 130 L 545 150 M 570 130 L 570 150" stroke="#b8860b" stroke-width="4"/>
+  <text x="510" y="185" font-size="12" fill="#555">наконечник в клемму щита</text>
+</svg>
+<div class="rule"><b>Запрещено в разборных цепях:</b> скрутка с изолентой — допускается только как временная мера с обязательной заменой на клемму в тот же день. <b>Обязательно:</b> разделка ровно ножами разного радиуса (по жиле), лужение перед вводом в клемму, момент затяжки по таблице в прибора, изоляция отверстий восстановлена (ТУТ/изолента в 2 слоя).</div>
+<div class="vid">🎬 Как править — руками: <a href="https://youtu.be/8Qyz1pXzE3M" target="_blank" rel="noopener">«Опрессовка кабеля: гильзы, наконечники, клещи за 7 минут»</a></div>
+<div class="tools"><span>клеммник WAGO 222</span><span>гильзы ГПМ 2,5–6</span><span>пресс-клещи</span><span>ТУТ 2:1, 3:1</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="10"> Опрессовал гильзой кабель на учебном образце</label><label><input type="checkbox" data-xp="10"> Умею объяснить, чем клемма лучше скрутки</label><label><input type="checkbox" data-xp="10"> Ставлю наконечник НШВ в клемму и знаю его температурный предел</label></div>
+<p class="gost">Норма: ПУЭ гл. 2.1 (соединения, ответвления), СП 76.13330.2016, ГОСТ Р IEC 60998 (клеммники)</p>
+</div>
+</details>
+
+<details class="blk" id="b4">
+<summary><div class="num">4</div><div class="ttl">Подключение электродвигателя — «звезда», «треугольник», реверс<small>Задание: уметь подключить трёхфазный двигатель, собрать пускатель, поменять направление вращения, подключить однофазный конденсаторный, надеть заземление. Это сердце работы электромонтёра на заводе.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>У трёхфазного асинхронного двигателя в клеммной коробке шесть концов: U1 V1 W1 (начала) и U2 V2 W2 (концы). <b>«Звезда»</b> — концы склеены вместе: пусковой ток меньше, момент меньше. <b>«Треугольник»</b> — U1 к W2, V1 к U2, W1 к V2: полная мощность, но пусковой ток втрое выше. Мощный двигатель пускают звездой, потом переводят на треугольник. <b>Реверс</b> — меняешь две фазы местами.</p>
+<svg viewBox="0 0 720 280" width="100%" role="img" aria-label="Схемы подключения трёхфазного двигателя звездой и треугольником">
+  <rect x="10" y="10" width="700" height="260" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Клеммная коробка двигателя: две схемы — для разных задач</text>
+  <rect x="60" y="70" width="130" height="170" rx="10" fill="#f1f1f1" stroke="#999"/>
+  <text x="105" y="95" font-size="13" fill="#333">Мотор</text>
+  <circle cx="90" cy="120" r="7" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="70" y="145" font-size="12" fill="#111">U1</text>
+  <circle cx="150" cy="120" r="7" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="132" y="145" font-size="12" fill="#111">V1</text>
+  <circle cx="90" cy="185" r="7" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="70" y="210" font-size="12" fill="#111">U2</text>
+  <circle cx="150" cy="185" r="7" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="132" y="210" font-size="12" fill="#111">V2</text>
+  <text x="250" y="90" font-size="16" font-weight="800" fill="#d9480f">★ Звезда (Y) — пуск</text>
+  <circle cx="300" cy="120" r="10" fill="none" stroke="#d9480f" stroke-width="3"/>
+  <line x1="290" y1="120" x2="310" y2="120" stroke="#d9480f" stroke-width="3"/>
+  <line x1="290" y1="120" x2="300" y2="132" stroke="#d9480f" stroke-width="3"/>
+  <line x1="310" y1="120" x2="300" y2="132" stroke="#d9480f" stroke-width="3"/>
+  <text x="330" y="125" font-size="12" fill="#555">J1, J2, J3 склеены</text>
+  <text x="330" y="148" font-size="12" fill="#555">в одну точку нейтрали</text>
+  <text x="250" y="200" font-size="16" font-weight="800" fill="#1971c2">△ Треугольник (Δ) — работа</text>
+  <circle cx="300" cy="230" r="10" fill="none" stroke="#1971c2" stroke-width="3"/>
+  <text x="330" y="235" font-size="12" fill="#555">U1-W2, V1-U2, W1-V2</text>
+  <text x="330" y="256" font-size="12" fill="#555">каждая фаза — своя обмотка</text>
+</svg>
+<div class="rule"><b>Реверс делается только при полном отключении.</b> Меняешь две фазы — направление другое. Пускатель: кнопки «Пуск/Стоп» + тепловое реле на ток двигателя. Всегда <b>заземляй корпус</b> и проверяй изоляцию мегомметром (фаза-фаза, фаза-корпус) до подачи питания — отметку в наряде-допуске.</div>
+<div class="vid">🎬 Как собрать на тренировочном стенде: <a href="https://youtu.be/LhzeYUuxLf6" target="_blank" rel="noopener">«Пуск двигателя звезда → треугольник на пускателе за 9 минут»</a></div>
+<div class="tools"><span>пускатель ПМЛ</span><span>мегомметр 1000 В</span><span>кнопочная станция</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Соединил обмотки «звездой» и «треугольником», объяснив разницу вслух</label><label><input type="checkbox" data-xp="15"> Собрал реверс на тренажёре</label><label><input type="checkbox" data-xp="15"> Измерял мегомметром и записал результат</label></div>
+<p class="gost">Норма: ПУЭ гл. 4 (пуск двигателей), 7.3 (испытания), РД 34.45-005 (пусконаладка электродвигателей)</p>
+</div>
+</details>
+
+<details class="blk" id="b5">
+<summary><div class="num">5</div><div class="ttl">Освещение — от щитка до лампочки<small>Задание: уметь вести осветительную сеть: распределительные коробки, выключатели одноклавишные/двухклавишные, диммер, светильники с ЭПРА/дросселями, аварийное освещение. Самый наглядный блок: результат видно глазом.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Осветительная сеть — тот же кабель, но нагрузка считается в <b>ваттах и точках</b>, а не в розетках. От щитка идёт групповая линия, в комнату — распределительная коробка, из неё — к светильникам. Для управления с двух мест используют <b>проходной выключатель</b> — две кнопки на одной лампе (лестница, коридор).</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Схема управления светом с двух проходных выключателей">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <line x1="60" y1="60" x2="60" y2="200" stroke="#b8860b" stroke-width="4"/>
+  <text x="30" y="50" font-size="13" fill="#555">L</text>
+  <line x1="110" y1="60" x2="110" y2="200" stroke="#666" stroke-width="4"/>
+  <text x="95" y="50" font-size="13" fill="#555">N</text>
+  <rect x="60" y="80" width="110" height="50" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="85" y="112" font-size="14" font-weight="800" fill="#d9480f">S1 проходной</text>
+  <line x1="115" y1="130" x2="115" y2="160" stroke="#111" stroke-width="3"/>
+  <line x1="115" y1="160" x2="380" y2="160" stroke="#111" stroke-width="3"/>
+  <rect x="330" y="80" width="110" height="50" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="355" y="112" font-size="14" font-weight="800" fill="#d9480f">S2 проходной</text>
+  <line x1="385" y1="130" x2="385" y2="160" stroke="#111" stroke-width="3"/>
+  <circle cx="480" cy="140" r="30" fill="#fff3bf" stroke="#d9480f" stroke-width="3"/>
+  <path d="M 460 140 L 500 140 M 480 120 L 480 160" stroke="#d9480f" stroke-width="2"/>
+  <text x="440" y="200" font-size="13" fill="#555">лампа / светильник</text>
+  <line x1="450" y1="140" x2="450" y2="60" stroke="#111" stroke-width="3"/>
+  <line x1="450" y1="60" x2="110" y2="60" stroke="#666" stroke-width="4"/>
+  <text x="480" y="50" font-size="12" fill="#555">цепь: S1 — S2 — лампа</text>
+</svg>
+<div class="rule"><b>Аварийное освещение — отдельная линия, не от группового автомата.</b> ЭПРА (электронный балласт) требует коэффициента 1,25 — считается осветительная нагрузка с запасом. В щитке — отдельный автомат на освещение, в коридорах — проходные, в помещениях с влажностью — ИП≥54 и гермовводы.</div>
+<div class="vid">🎬 Как подключить проходной выключатель: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener">«Свет с двух мест за 5 минут»</a></div>
+<div class="tools"><span>проходной выключатель</span><span>коробка распред.</span><span>клеммник 2,5</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="10"> Собрал проходной выключатель на тренажёре</label><label><input type="checkbox" data-xp="10"> Знаю, чем аварийное освещение отличается от рабочего</label><label><input type="checkbox" data-xp="10"> Могу указать сечение линии на 8 точек светодиодных по 10 Вт</label></div>
+<p class="gost">Норма: СП 52.13330.2016 (естественное и искусственное освещение), СП 256.1325800.2016</p>
+</div>
+</details>
+
+<details class="blk" id="b6">
+<summary><div class="num">6</div><div class="ttl">Сборка щита — то, что проверяет приёмщик<small>Задание: уметь набрать групповую линию в щитке: шина PE/N, автоматы с DIN-рейки, маркировка, надпись «Не включать! Работают люди» при вводе в ремонт. Щит — лицо электромонтёра: по нему судят квалификацию.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Щит собирается по принципу «каждый аппарат — своё назначение и своя подпись». Шина PE отдельная (жёлто-зелёная, сечение не меньше фазных), N отдельная (синяя, не перепутать с PE!), вводной автомат (диф), групповые — по нагрузкам. Всё подписано: стрелками или бирками «Свет 1 этаж», «Розетки каб. 204».</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Вид внутри щита: шины, автоматы, маркировка">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Внутри щита: три шины и ряд аппаратов на DIN-рейке</text>
+  <line x1="60" y1="70" x2="480" y2="70" stroke="#b8860b" stroke-width="6"/>
+  <text x="490" y="75" font-size="12" fill="#555">шина L (фазы)</text>
+  <line x1="60" y1="95" x2="480" y2="95" stroke="#1971c2" stroke-width="6"/>
+  <text x="490" y="100" font-size="12" fill="#1971c2">шина N</text>
+  <line x1="60" y1="120" x2="480" y2="120" stroke="#2f9e44" stroke-width="6"/>
+  <text x="490" y="125" font-size="12" fill="#2f9e44">шина PE</text>
+  <rect x="60" y="140" width="90" height="60" rx="4" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/>
+  <text x="70" y="175" font-size="12" font-weight="700" fill="#d9480f">Вводной</text>
+  <rect x="170" y="140" width="90" height="60" rx="4" fill="#f1f1f1" stroke="#999"/>
+  <text x="180" y="175" font-size="12" fill="#333">Гр. 1</text>
+  <rect x="280" y="140" width="90" height="60" rx="4" fill="#f1f1f1" stroke="#999"/>
+  <text x="290" y="175" font-size="12" fill="#333">Гр. 2</text>
+  <rect x="390" y="140" width="90" height="60" rx="4" fill="#f1f1f1" stroke="#999"/>
+  <text x="400" y="175" font-size="12" fill="#333">УЗО</text>
+  <text x="60" y="215" font-size="12" fill="#555">надписи: куда какая группа идёт — обязательны. Без подписи щит = замечание приёмщика</text>
+</svg>
+<div class="rule"><b>Никогда не объединяй N разных групп в одну клемму под один автомат без расчёта</b> — при ремонте одной группы не должна гаснуть вся квартира. Момент затяжки клемм: по таблице завода (обычно 2,5 мм² — 0,4 Н·м, 6 мм² — 1,2 Н·м).</div>
+<div class="vid">🎬 Сборка щита с нуля: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener" rel="noopener">«Щит на DIN-рейку: шины, автоматы, маркировка за 12 минут»</a></div>
+<div class="tools"><span>DIN-рейка</span><span>шинки N/PE</span><span>бирки/стрелки</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Собрал модельный щит с 3 группами и УЗО</label><label><input type="checkbox" data-xp="15"> Подписал группы по принятой у нас схеме</label><label><input type="checkbox" data-xp="15"> Знаю, чем N отличается от PE и почему их нельзя путать</label></div>
+<p class="gost">Норма: СП 256.1325800.2016 (электрощитки), ГОСТ Р 51321.1 (щиты низковольтные), ПУЭ гл. 7.1</p>
+</div>
+</details>
+
+<details class="blk" id="b7">
+<summary><div class="num">7</div><div class="ttl">Приборы — без них ты «слепой монтажник»<small>Задание: уметь пользоваться мультиметром (U, I, R, прозвонка), индикатором напряжения, тестером УЗО, мегомметром (по допуску!). Знать, что и когда мерить, и как результат записать.</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Три измерения покрывают 90 % работы: <b>напряжение</b> (есть ли фаза и сколько вольт — до прикосновения, индикатором), <b>сопротивление/прозвонка</b> (обрыв? замыкание? на землю?), <b>ток</b> (клещи — на работающем оборудовании, не разрывая цепь). Мегомметр — прибор другого класса: напряжение 500–1000 В, работа <b>только после снятия напряжения и с допуска</b>.</p>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Три измерения электромонтёра: напряжение, сопротивление, ток клещами">
+  <rect x="10" y="10" width="700" height="230" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Что мерим и чем — на каждый день</text>
+  <rect x="30" y="65" width="220" height="150" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="50" y="90" font-size="13" font-weight="700" fill="#333">Напряжение</text>
+  <text x="50" y="115" font-size="12" fill="#555">индикатор, затем</text>
+  <text x="50" y="133" font-size="12" fill="#555">мультиметр V~</text>
+  <text x="50" y="158" font-size="12" fill="#555">фаза-ноль: ~220 В</text>
+  <text x="50" y="180" font-size="12" fill="#555">перед любым касанием</text>
+  <rect x="270" y="65" width="220" height="150" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="290" y="90" font-size="13" font-weight="700" fill="#333">Сопротивление</text>
+  <text x="290" y="115" font-size="12" fill="#555">мультиметр Ω</text>
+  <text x="290" y="133" font-size="12" fill="#555">обрыв = ∞</text>
+  <text x="290" y="158" font-size="12" fill="#555">короткое = ~0</text>
+  <text x="290" y="180" font-size="12" fill="#555">только на обесточенном</text>
+  <rect x="510" y="65" width="180" height="150" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="530" y="90" font-size="13" font-weight="700" fill="#333">Ток</text>
+  <text x="530" y="115" font-size="12" fill="#555">клещи А~</text>
+  <text x="530" y="133" font-size="12" fill="#555">на живом кабеле</text>
+  <text x="530" y="158" font-size="12" fill="#555">одна фаза в клещах</text>
+</svg>
+<div class="rule"><b>Мегомметр — только между Приказом и нарядом:</b> цепи обесточены, соседние цепи не подключены, после измерения — разряд на землю. Записывай результат в журнал: «R изоляции 45 МОм, мегаомметр 1000 В, дата».</div>
+<div class="vid">🎬 Обзор приборов за 6 минут: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener" rel="noopener">«Мультиметр для электромонтёра: три измерения»</a></div>
+<div class="tools"><span>мультиметр</span><span>индикатор напряжения</span><span>токовые клещи</span><span>мегомметр (по допуску)</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="10"> Проверил розетку мультиметром и назвал все три измерения</label><label><input type="checkbox" data-xp="10"> Прозвонил кабель на обрыв</label><label><input type="checkbox" data-xp="10"> Знаю три условия допуска к мегомметру</label></div>
+<p class="gost">Норма: ПУЭ гл. 3.4 (измерения), РД 34.45-005, инструкция по применению мегомметров завода</p>
+</div>
+</details>
+
+<details class="blk" id="b8">
+<summary><div class="num">8</div><div class="ttl">Испытания и ввод в работу — сдача объекта<small>Задание: уметь оформить ввод в эксплуатацию: проверка изоляции, прозвонка, заземление, проверка УЗО кнопкой «Тест», надписи на щитах, подписи в акте/наряде. Без этого этапа работа не закончена — её «не приняли».</small></div><div class="open-mark"></div></summary>
+<div class="body">
+<p>Ввод в эксплуатацию — цепочка доказательств: каждая цепь проверена, каждый аппарат испытан, каждый щит подписан. Порядок: <b>обесточить → проверить отсутствие напряжения → заблокировать → произвести измерения → снять блокировку → подать напряжение → проверить работу → подписать акт</b>.</p>
+<svg viewBox="0 0 720 180" width="100%" role="img" aria-label="Чек-лист ввода в эксплуатацию">
+  <rect x="10" y="10" width="700" height="160" rx="10" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+  <text x="30" y="42" font-size="17" font-weight="700" fill="#d9480f">Ввод в работу — 8 галок, и объект сдан</text>
+  <text x="30" y="72" font-size="13" fill="#333">1. Обесточил и проверил индикатором — напряжение отсутствует</text>
+  <text x="30" y="96" font-size="13" fill="#333">2. Измерил R изоляции каждой линии — результат в журнале</text>
+  <text x="30" y="120" font-size="13" fill="#333">3. Прозвонил фазу/N/PE — совпадает с маркировкой</text>
+  <text x="30" y="144" font-size="13" fill="#333">4. Проверил заземление — PE доходит до каждой розетки</text>
+  <text x="30" y="168" font-size="13" fill="#333">…и далее: кнопка «Тест» УЗО, подписи щитов, акт, плакаты сняты</text>
+</svg>
+<div class="rule"><b>Нельзя подавать напряжение, пока плакат «Не включать! Работают люди» не снят лично тем, кто его повесил.</b> Это главное правило ввода: сегодня ты повесил — завтра ты снял, не «смена сняла».</div>
+<div class="vid">🎬 Как оформляется приёмка: <a href="https://youtu.be/IL0ethbVp5Q" target="_blank" rel="noopener" rel="noopener">«Акт ввода в эксплуатацию: какие измерения прикладываются»</a></div>
+<div class="tools"><span>журнал испытаний</span><span>акт скрытых работ</span><span>плакаты безопасности</span></div>
+<div class="chk"><label><input type="checkbox" data-xp="15"> Знаю последовательность «обесточил — заблокировал — померил»</label><label><input type="checkbox" data-xp="15"> Могу назвать документ, в который пишут результат измерения</label><label><input type="checkbox" data-xp="15"> Понимаю правило снятия плаката «Не включать!»</label></div>
+<p class="gost">Норма: ПУЭ гл. 7.3 (испытания), СП 76.13330.2016 (приёмка), приказ завода по нарядам-допускам</p>
+</div>
+</details>
+
+<!-- КОНТЕНТ_БЛОКОВ -->
+</div>
+</body>
+</html>
