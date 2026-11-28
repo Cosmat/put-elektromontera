@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр электромонтёра — играем и растём по разрядам</title>
+<meta name="description" content="Игровой режим обучения: профиль, опыт, звания, достижения, тренажёр с вопросами экзамена и дневная серия. Всё сохраняется в браузере.">
+<style>
+:root { --ink:#0f1115; --pan:#181b20; --pan2:#1e2228; --line:#2d3139; --fg:#e8eaeff; --mut:#9aa3b0; --acc:#ff7a1a; --acc2:#ffb03a; --ok:#2fbf71; --bad:#ef4444; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--ink); color:#e9ecf1; font-family:"Segoe UI",Arial,sans-serif; }
+.band { background:linear-gradient(90deg,#ff7a1a,#ffb03a); color:#181000; text-align:center; padding:3px 8px; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
+.wrap { max-width:900px; margin:0 auto; padding:18px 14px 60px; }
+h1 { font-size:26px; text-transform:uppercase; margin:10px 0 4px; letter-spacing:.5px; }
+.sub { color:var(--mut); font-size:14px; margin:0 0 18px; }
+.crumb a { color:var(--mut); text-decoration:none; font-size:13px; }
+.card { background:var(--pan); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; }
+.row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.avatar { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#ff7a1a,#ffb03a); display:flex; align-items:center; justify-content:center; font-size:30px; }
+.bar { position:relative; height:14px; background:#0b0d10; border:1px solid var(--line); border-radius:8px; overflow:hidden; flex:1; min-width:160px; }
+.bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,var(--acc),var(--acc2)); border-radius:8px; transition:width .4s; }
+.bar span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; }
+.badge { display:inline-flex; align-items:center; gap:10px; background:var(--pan2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; }
+.badge.lock { opacity:.45; filter:grayscale(1); }
+.badge .ic { font-size:24px; }
+.badge b { display:block; font-size:13px; }
+.badge small { color:var(--mut); font-size:11px; }
+.btn { display:inline-block; background:linear-gradient(90deg,var(--acc),var(--acc2)); color:#181000; font-weight:800; border:0; border-radius:10px; padding:11px 18px; font-size:14px; cursor:pointer; text-decoration:none; }
+.btn.ghost { background:transparent; color:#e9ecf1; border:1.5px solid var(--line); }
+.btn:disabled { opacity:.4; cursor:not-allowed; }
+input[type=text] { background:#0b0d10; border:1px solid var(--line); color:#e9ecf1; border-radius:10px; padding:11px 14px; font-size:15px; width:min(320px,90%); }
+.pick { display:flex; gap:8px; flex-wrap:wrap; }
+.pick button { font-size:26px; background:var(--pan2); border:2px solid var(--line); border-radius:12px; padding:6px 10px; cursor:pointer; }
+.pick button.sel { border-color:var(--acc); transform:scale(1.08); }
+.q { font-size:17px; font-weight:700; margin:6px 0 12px; line-height:1.3; }
+.opt { display:block; width:100%; text-align:left; background:var(--pan2); border:1.5px solid var(--line); color:#e9ecf1; border-radius:10px; padding:11px 13px; margin:7px 0; font-size:14.5px; cursor:pointer; }
+.opt:hover { border-color:var(--acc2); }
+.opt.good { border-color:var(--ok); background:rgba(47,191,113,.12); }
+.opt.bad { border-color:var(--bad); background:rgba(239,68,68,.12); }
+.why { font-size:13px; color:var(--mut); margin:8px 0 0; display:none; }
+.toast { position:fixed; left:50%; transform:translateX(-50%); bottom:20px; background:#12151a; border:1px solid var(--acc); color:#fff; border-radius:12px; padding:12px 16px; font-size:14px; z-index:20; box-shadow:0 8px 40px rgba(255,122,26,.35); animation:pop .25s; }
+@keyframes pop { from { transform:translateX(-50%) scale(.8); opacity:0; } }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+.check { display:flex; gap:10px; align-items:flex-start; background:var(--pan2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13.5px; cursor:pointer; }
+.check input { margin-top:3px; accent-color:var(--acc); width:17px; height:17px; }
+.check.done { border-color:var(--ok); }
+.check s { color:var(--mut); }
+canvas#fx { position:fixed; inset:0; pointer-events:none; z-index:30; }
+.xp { color:var(--acc2); font-weight:800; }
+.rank { font-size:13px; color:var(--acc2); font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+.streak { display:inline-flex; gap:6px; align-items:center; background:var(--pan2); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="band">Игровой режим · профиль · опыт · звания · достижения</div>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<div class="crumb"><a href="index.html">← Карта пути</a> &nbsp;·&nbsp; <a href="r2.html">Разряд II</a></div>
+<h1>Тренажёр электромонтёра</h1>
+<p class="sub">Играем в вопросы экзамена, закрываем блоки разряда II, качаем профиль. Прогресс сохраняется в этом браузере — можно с телефона.</p>
+
+<div id="app"></div>
+<div id="toasts"></div>
+</div>
+
+<script>
+/* ================= данные ================= */
+var RANKS = [
+  [0,"Стажёр"],[100,"Помощник"],[300,"Разряд II"],[700,"Разряд III"],
+  [1200,"Разряд IV"],[2000,"Разряд V"],[3200,"Мастер цеха"]
+];
+var BLOCKS = [
+  ["b1","Блок 1. Основы","Ток, напряжение, сопротивление, закон Ома"],
+  ["b2","Блок 2. Инструмент и измерения","Мультиметр, индикатор, что нельзя чем мерить"],
+  ["b3","Блок 3. Материалы и соединения","Провода, опрессовка, пайка, оконцевание"],
+  ["b4","Блок 4. Свет и розетки","Арматура, щитки, схема до восьми групп"],
+  ["b5","Блок 5. Машины и аппараты простые","Асинхронный двигатель, мегомметр"],
+  ["b6","Блок 6. Кабели и трассы","Разделка, трубы, заземляющие электроды"],
+  ["b7","Блок 7. Такелаж","Кран-балка, таля, центр тяжести"],
+  ["b8","Блок 8. Организация и безопасность","Отключение, проверка, наряд"]
+];
+var QUIZ = [
+  ["Каково основное требование к квалификации электромонтёра 2 разряда?",
+   ["Наличие высшего образования","Знание основ электротехники и безопасных методов работы","Умение писать отчёты"],
+   1,"Разряд II — это основы электротехники + безопасные приёмы, не диплом."],
+  ["Какой формулой связаны напряжение, ток и сопротивление?",
+   ["Закон Фарадея","Закон Ома","Закон сохранения энергии"],
+   1,"I = U/R — главная формула всего электромонтажа."],
+  ["Что показывает вольтметр?",
+   ["Силу тока","Напряжение","Сопротивление"],
+   1,"Вольты — напряжение; амперметр — ток; омметр — сопротивление."],
+  ["Что такое заземление?",
+   ["Установка приборов","Соединение с землёй для безопасности","Подключение к сети"],
+   1,"Заземление отводит опасный потенциал в землю."],
+  ["Какой диапазон токов опасен для человека?",
+   ["Менее 0,5 мА","От 5 до 30 мА","Более 1000 мА — безопасно"],
+   1,"Уже десятки мА могут вызвать фибрилляцию; переменный ток 15–50 мА — особенно опасен."],
+  ["Какой прибор защищает цепь от короткого замыкания?",
+   ["Вольтметр","Предохранитель","Блок питания"],
+   1,"Предохранитель или автомат — первая защита от КЗ."],
+  ["Что делать ПЕРЕД началом работ?",
+   ["Проверить инструмент","Убедиться в отсутствии напряжения","Сложить инструменты в ящик"],
+   1,"Отключил — проверил — тогда работаешь."],
+  ["Какие СИЗ нужны при работе с электричеством?",
+   ["Резиновые перчатки и диэлектрические инструменты","Стеклянные очки","Кожаный пояс"],
+   0,"Диэлектрические перчатки + инструмент с изолированными ручками."],
+  ["Что означает маркировка IP на устройствах?",
+   ["Уровень энергии","Защита от влаги и пыли","Скорость работы"],
+   1,"IP54 и выше — пыль и брызги; это выбор оборудования по месту."],
+  ["Какой инструмент снимает изоляцию с провода?",
+   ["Нож","Специальный инструмент для снятия изоляции","Пассатижи без изоляции"],
+   1,"Стриппер/специнструмент — снимает изоляцию, не задевая проводник."],
+  ["В чём разница последовательного и параллельного соединения?",
+   ["Один ток через все vs ток делится","Нет разницы","Зависит от цвета провода"],
+   0,"Последовательно — один ток; параллельно — ток делится, напряжение общее."],
+  ["Какой тип проводки для наружных установок?",
+   ["Обычный плоский кабель","Силовые кабели с защитой от влаги","Любой кабель"],
+   1,"Снаружи — мороз, влага, УФ: кабель с защищённой оболочкой."]
+];
+var ACHS = [
+  ["first","Первый шаг","Создан профиль"],
+  ["ohm","Знаток Ома","Верно отвечен вопрос про закон Ома"], // ставим флаг в квизе
+  ["teor","Теоретик","8+ верных ответов в одном тесте"],
+  ["perf","Идеальный проход","Все вопросы теста без ошибок"],
+  ["b1m","Разметчик","Блок 1 закрыт"],
+  ["b2m","Инструментальщик","Блок 2 закрыт"],
+  ["b3m","Соединитель","Блок 3 закрыт"],
+  ["b4m","Светчик","Блок 4 закрыт"],
+  ["b5m","Моторщик","Блок 5 закрыт"],
+  ["b6m","Кабельщик","Блок 6 закрыт"],
+  ["b7m","Такелажник","Блок 7 закрыт"],
+  ["b8m","По наряду","Блок 8 закрыт"],
+  ["r2done","РАЗРЯД II ОСВОЕН","Все восемь блоков разряда закрыты"],
+  ["streak2","Серия 2 дня","Заходил два дня подряд"]
+];
+var AVATARS = ["⚡","🔧","🛠️","💡","🔌","🚧"];
+
+/* ================= хранилище ================= */
+function load(){ try { return JSON.parse(localStorage.getItem("em_game_v1") || "{}"); } catch(e){ return {}; }
+}
+function save(s){ localStorage.setItem("em_game_v1", JSON.stringify(s)); }
+var S = load();
+S.xp = S.xp||0; S.blocks = S.blocks||{}; S.achs = S.achs||{}; S.streak = S.streak||{last:"",n:0};
+function persist(){ save(S); }
+function xpAdd(n){ var before = rankIdx(S.xp); S.xp += n; persist(); toast("+"+n+" XP"); if(rankIdx(S.xp)>before){ confetti(); toast("Новое звание: "+RANKS[rankIdx(S.xp)][1]+"!"); } render(); }
+function rankIdx(x){ var r=0; for(var i=0;i<RANKS.length;i++){ if(x>=RANKS[i][0]) r=i; } return r; }
+function rankNext(x){ var n=RANKS[rankIdx(x)+1]; return n? (n[0]-x)+" XP до «"+n[1]+"»" : "максимум"; }
+function giveAch(id){ if(S.achs[id]) return; S.achs[id]=1; persist(); toast("🏅 Достижение: "+achName(id)); }
+
+/* ================= серия дней ================= */
+(function(){ var d=new Date().toISOString().slice(0,10); if(S.streak.last!==d){ var y=new Date(Date.now()-864e5).toISOString().slice(0,10); S.streak.n = (S.streak.last===y)? (S.streak.n+1) : 1; S.streak.last=d; persist(); } if(S.streak.n>=2) giveAch("streak2"); })();
+
+/* ================= утилиты ================= */
+function toast(t){ var d=document.createElement("div"); d.className="toast"; d.textContent=t; document.getElementById("toasts").appendChild(d); setTimeout(function(){ d.style.opacity=0; setTimeout(function(){d.remove();},400); },2600); }
+function confetti(){ var c=document.getElementById("fx"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight; var ps=[]; for(var i=0;i<120;i++) ps.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-11-3,c:["#ff7a1a","#ffb03a","#2fbf71","#5aa9ff"][i%4],s:5+Math.random()*6}); var t0=Date.now(); (function step(){ var g=x; g.clearRect(0,0,c.width,c.height); ps.forEach(function(p){ p.vy+=0.35; p.x+=p.vx; p.y+=p.vy; g.fillStyle=p.c; g.fillRect(p.x,p.y,p.s,p.s*0.6); }); if(Date.now()-t0<1600) requestAnimationFrame(step); else g.clearRect(0,0,c.width,c.height); })(); }
+function achName(id){ for(var i=0;i<ACHS.length;i++) if(ACHS[i][0]===id) return ACHS[i][1]; return id; }
+function esc(s){ return String(s).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">"); }
+
+/* ================= экраны ================= */
+function render(){
+  var app=document.getElementById("app");
+  if(!S.profile){ app.innerHTML = screenCreate(); return; }
+  var pct=Math.min(100,Math.round(S.xp/RANKS[RANKS.length-1][0]*100));
+  var cur=RANKS[rankIdx(S.xp)][1];
+  var done=Object.keys(S.blocks).length;
+  var h = '<div class="card"><div class="row">'
+    + '<div class="avatar">'+S.profile.av+'</div>'
+    + '<div style="flex:1; min-width:220px">'
+    + '<div class="rank">'+cur+'</div>'
+    + '<div style="font-weight:800; font-size:18px; margin:2px 0 8px">'+esc(S.profile.name)+'</div>'
+    + '<div class="bar"><i style="width:'+pct+'%"></i><span>'+S.xp+' XP · '+rankNext(S.xp)+'</span></div>'
+    + '</div>'
+    + '<div class="streak">🔥 серия: '+S.streak.n+' дн.</div>'
+    + '</div></div>';
+  h += '<div class="row">'
+    + '<a class="btn" href="javascript:void(0)" onclick="startQuiz()">▶ Тренажёр: вопросы экзамена</a>'
+    + '<a class="btn ghost" href="javascript:void(0)" onclick="toggleBlocks()">▦ Блоки разряда II ('+done+'/8)</a>'
+    + '<a class="btn ghost" href="javascript:void(0)" onclick="toggleAchs()">🏅 Достижения ('+Object.keys(S.achs).length+'/'+ACHS.length+')</a>'
+    + '</div>';
+  if(S.ui==="blocks") h += screenBlocks();
+  if(S.ui==="achs") h += screenAchs();
+  app.innerHTML=h;
+}
+function screenCreate(){
+  return '<div class="card"><b style="font-size:18px">Создай профиль игрока</b>'
+  + '<p class="sub">Имя и знак. Прогресс, опыт и достижения останутся в этом браузере.</p>'
+  + '<input id="pname" type="text" maxlength="24" placeholder="Как тебя зовут?">'
+  + '<div class="pick" style="margin:12px 0">'+AVATARS.map(function(a,i){return '<button onclick="pickAv('+i+')" id="av'+i+'" class="'+(S.tmpAv==i?"sel":"")+'">'+a+'</button>';}).join("")+'</div>'
+  + '<button class="btn" onclick="makeProfile()">Начать путь</button></div>';
+}
+function pickAv(i){ S.tmpAv=i; persist(); render(); }
+function makeProfile(){
+  var n=document.getElementById("pname").value.trim()||"Электромонтёр";
+  S.profile={name:n, av:AVATARS[S.tmpAv||0]}; persist(); giveAch("first"); confetti(); render();
+}
+function screenBlocks(){
+  return '<div class="card"><b>Блоки разряда II — закрывай по мере готовности</b>'
+  + '<p class="sub">Отмечай блок после того, как ответил на его вопросы вслух и сделал практику. Каждый блок — 50 XP и своё достижение.</p>'
+  + '<div class="grid" style="margin-top:10px">'+BLOCKS.map(function(b){
+      var d=!!S.blocks[b[0]];
+      return '<label class="check '+(d?"done":"")+'"><input type="checkbox" '+(d?"checked":"")+' onchange="toggleBlock(\''+b[0]+'\')"><span><b>'+esc(b[1])+'</b><br><small style="color:var(--mut)">'+esc(b[2])+'</small></span></label>';
+    }).join("")+'</div></div>';
+}
+function screenAchs(){
+  return '<div class="card"><b>Стена достижений</b><p class="sub">Золотые — заработаны. Серые — впереди.</p>'
+  + '<div class="grid" style="margin-top:10px">'+ACHS.map(function(a){
+      var d=!!S.achs[a[0]];
+      return '<div class="badge '+(d?"":"lock")+'"><span class="ic">'+(d?"🏅":"🔒")+'</span><span><b>'+esc(a[1])+'</b><small>'+esc(a[2])+'</small></span></div>';
+    }).join("")+'</div></div>';
+}
+function toggleBlocks(){ S.ui = S.ui==="blocks" ? null : "blocks"; persist(); render(); }
+function toggleAchs(){ S.ui = S.ui==="achs" ? null : "achs"; persist(); render(); }
+function toggleBlock(id){ S.blocks[id]=!S.blocks[id]; persist(); if(S.blocks[id]){ giveAch(id+"m"); xpAdd(50); if(Object.keys(S.blocks).length===8) giveAch("r2done"); } render(); }
+
+/* ================= тренажёр ================= */
+var Q={order:[],i:0,ok:0,combo:0,answered:false};
+function startQuiz(){
+  Q.order=QUIZ.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}).slice(0,10);
+  Q.i=0; Q.ok=0; Q.combo=0; renderQuiz();
+}
+function renderQuiz(){
+  var app=document.getElementById("app");
+  if(Q.i>=Q.order.length){ var perfect=Q.ok===Q.order.length; if(Q.ok>=8) giveAch("teor"); if(perfect) giveAch("perf");
+    app.innerHTML='<div class="card"><b style="font-size:20px">Результат: '+Q.ok+' / '+Q.order.length+'</b>'
+    + '<p class="sub">'+(perfect?"Идеально. Это уровень сдачи экзамена.":Q.ok>=8?"Хорошо — можно закрывать блоки.":"Перечитай страницы разряда и приходи снова.")+'</p>'
+    + '<button class="btn" onclick="startQuiz()">Ещё круг</button> <a class="btn ghost" href="javascript:void(0)" onclick="S.ui=null;render()">К профилю</a></div>';
+    if(perfect) confetti(); return; }
+  var q=QUIZ[Q.order[Q.i]];
+  var h='<div class="card"><div class="row" style="justify-content:space-between"><small style="color:var(--mut)">Вопрос '+(Q.i+1)+' из '+Q.order.length+'</small><span class="xp">+'+(Q.ok>0?Q.ok*10:0)+' XP</span></div>'
+  + '<div class="q">'+esc(q[0])+'</div>'
+  + q[1].map(function(o,i){ return '<button class="opt" onclick="answer('+i+')" id="o'+i+'">'+esc(o)+'</button>'; }).join("")
+  + '<p class="why" id="why">'+esc(q[3])+'</p></div>';
+  app.innerHTML=h;
+}
+function answer(i){
+  var q=QUIZ[Q.order[Q.i]]; var w=document.getElementById("why");
+  if(Q.answered) return; Q.answered=true;
+  var btns=document.querySelectorAll(".opt");
+  btns[q[2]].classList.add("good");
+  if(i===q[2]){ Q.ok++; Q.combo++; xpAdd(10 + (Q.combo>=3?5:0)); if(q[1][0].indexOf("Ом")>=0||q[0].indexOf("Ом")>=0) giveAch("ohm"); }
+  else { Q.combo=0; btns[i].classList.add("bad"); }
+  w.style.display="block";
+  setTimeout(function(){ Q.answered=false; Q.i++; renderQuiz(); }, 1900);
+}
+render();
+</script>
+</body>
+</html>
