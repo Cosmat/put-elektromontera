@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тренажёр электромонтёра — играем и растём по разрядам</title>
-<meta name="description" content="Игровой режим обучения: профиль, опыт, звания, достижения, тренажёр с вопросами экзамена и дневная серия. Всё сохраняется в браузере.">
+<title>Тренажёр электромонтёра — кабинет, карта разряда, 7 мини-игр</title>
+<meta name="description" content="Игровой режим обучения электромонтёра: профиль, опыт, звания, достижения, викторина, инструмент, порядок действий, найди опасность, сортировка, спринт, ежедневный квест.">
 <style>
-:root { --ink:#0f1115; --pan:#181b20; --pan2:#1e2228; --line:#2d3139; --fg:#e8eaeff; --mut:#9aa3b0; --acc:#ff7a1a; --acc2:#ffb03a; --ok:#2fbf71; --bad:#ef4444; }
+:root { --ink:#0f1115; --pan:#181b20; --pan2:#1e2228; --line:#2d3139; --mut:#9aa3b0; --acc:#ff7a1a; --acc2:#ffb03a; --ok:#2fbf71; --bad:#ef4444; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--ink); color:#e9ecf1; font-family:"Segoe UI",Arial,sans-serif; }
 .band { background:linear-gradient(90deg,#ff7a1a,#ffb03a); color:#181000; text-align:center; padding:3px 8px; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
-.wrap { max-width:900px; margin:0 auto; padding:18px 14px 60px; }
-h1 { font-size:26px; text-transform:uppercase; margin:10px 0 4px; letter-spacing:.5px; }
-.sub { color:var(--mut); font-size:14px; margin:0 0 18px; }
+.wrap { max-width:920px; margin:0 auto; padding:14px 12px 70px; }
+h1 { font-size:24px; text-transform:uppercase; margin:10px 0 4px; letter-spacing:.5px; }
+.sub { color:var(--mut); font-size:14px; margin:0 0 16px; }
 .crumb a { color:var(--mut); text-decoration:none; font-size:13px; }
+.tabs { display:flex; gap:8px; margin:10px 0 16px; flex-wrap:wrap; }
+.tabs button { background:var(--pan2); border:1px solid var(--line); color:#cdd3dc; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; cursor:pointer; }
+.tabs button.on { background:linear-gradient(90deg,var(--acc),var(--acc2)); color:#181000; border-color:transparent; }
 .card { background:var(--pan); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; }
 .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
 .avatar { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#ff7a1a,#ffb03a); display:flex; align-items:center; justify-content:center; font-size:30px; }
@@ -25,44 +28,76 @@ h1 { font-size:26px; text-transform:uppercase; margin:10px 0 4px; letter-spacing
 .badge .ic { font-size:24px; }
 .badge b { display:block; font-size:13px; }
 .badge small { color:var(--mut); font-size:11px; }
-.btn { display:inline-block; background:linear-gradient(90deg,var(--acc),var(--acc2)); color:#181000; font-weight:800; border:0; border-radius:10px; padding:11px 18px; font-size:14px; cursor:pointer; text-decoration:none; }
+.btn { display:inline-block; background:linear-gradient(90deg,var(--acc),var(--acc2)); color:#181000; font-weight:800; border:0; border-radius:10px; padding:11px 16px; font-size:14px; cursor:pointer; text-decoration:none; border:1px solid transparent; }
 .btn.ghost { background:transparent; color:#e9ecf1; border:1.5px solid var(--line); }
 .btn:disabled { opacity:.4; cursor:not-allowed; }
-input[type=text] { background:#0b0d10; border:1px solid var(--line); color:#e9ecf1; border-radius:10px; padding:11px 14px; font-size:15px; width:min(320px,90%); }
+.btn.small { padding:7px 12px; font-size:13px; }
+input[type=text] { background:#0b0d10; border:1px solid var(--line); color:#e9ecf1; border-radius:10px; padding:9px 12px; font-size:15px; }
 .pick { display:flex; gap:8px; flex-wrap:wrap; }
-.pick button { font-size:26px; background:var(--pan2); border:2px solid var(--line); border-radius:12px; padding:6px 10px; cursor:pointer; }
+.pick button { font-size:26px; background:var(--pan2); border:2px solid var(--line); border-radius:12px; padding:6px 10px; cursor:pointer; color:#fff; }
 .pick button.sel { border-color:var(--acc); transform:scale(1.08); }
 .q { font-size:17px; font-weight:700; margin:6px 0 12px; line-height:1.3; }
 .opt { display:block; width:100%; text-align:left; background:var(--pan2); border:1.5px solid var(--line); color:#e9ecf1; border-radius:10px; padding:11px 13px; margin:7px 0; font-size:14.5px; cursor:pointer; }
 .opt:hover { border-color:var(--acc2); }
-.opt.good { border-color:var(--ok); background:rgba(47,191,113,.12); }
-.opt.bad { border-color:var(--bad); background:rgba(239,68,68,.12); }
+.opt.good { border-color:var(--ok); background:rgba(47,191,113,.14); }
+.opt.bad { border-color:var(--bad); background:rgba(239,68,68,.14); }
 .why { font-size:13px; color:var(--mut); margin:8px 0 0; display:none; }
 .toast { position:fixed; left:50%; transform:translateX(-50%); bottom:20px; background:#12151a; border:1px solid var(--acc); color:#fff; border-radius:12px; padding:12px 16px; font-size:14px; z-index:20; box-shadow:0 8px 40px rgba(255,122,26,.35); animation:pop .25s; }
 @keyframes pop { from { transform:translateX(-50%) scale(.8); opacity:0; } }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
-.check { display:flex; gap:10px; align-items:flex-start; background:var(--pan2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13.5px; cursor:pointer; }
+.check { display:flex; gap:10px; align-items:flex-start; background:var(--pan2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13.5px; }
 .check input { margin-top:3px; accent-color:var(--acc); width:17px; height:17px; }
 .check.done { border-color:var(--ok); }
-.check s { color:var(--mut); }
 canvas#fx { position:fixed; inset:0; pointer-events:none; z-index:30; }
 .xp { color:var(--acc2); font-weight:800; }
 .rank { font-size:13px; color:var(--acc2); font-weight:800; text-transform:uppercase; letter-spacing:1px; }
 .streak { display:inline-flex; gap:6px; align-items:center; background:var(--pan2); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700; }
+.game { display:flex; gap:12px; align-items:flex-start; background:var(--pan2); border:1px solid var(--line); border-radius:14px; padding:14px; }
+.game .ic { font-size:34px; line-height:1; }
+.game b { font-size:15px; display:block; }
+.game small { color:var(--mut); font-size:12.5px; }
+.maprow { display:flex; gap:10px; flex-wrap:wrap; }
+.node { width:96px; height:96px; border-radius:16px; border:2px solid var(--line); background:var(--pan2); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:12px; font-weight:700; cursor:pointer; text-align:center; padding:6px; }
+.node.done { border-color:var(--ok); background:rgba(47,191,113,.10); }
+.node.now { border-color:var(--acc); background:rgba(255,122,26,.10); }
+.node .em { font-size:26px; }
+.paircol { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pairbtn { text-align:left; background:var(--pan2); border:1.5px solid var(--line); color:#e9ecf1; border-radius:10px; padding:10px 12px; font-size:13.5px; cursor:pointer; }
+.pairbtn.sel { border-color:var(--acc2); }
+.pairbtn.ok { border-color:var(--ok); background:rgba(47,191,113,.15); cursor:default; }
+.pairbtn.err { border-color:var(--bad); animation:shake .2s 2; }
+@keyframes shake { 25% { transform:translateX(-3px); } 75% { transform:translateX(3px); } }
+.ordbtn { display:block; width:100%; text-align:left; background:var(--pan2); border:1.5px solid var(--line); color:#e9ecf1; border-radius:10px; padding:10px 12px; margin:6px 0; font-size:13.5px; cursor:pointer; }
+.ordbtn.used { opacity:.35; cursor:default; }
+.ordlist div { background:#0b0d10; border:1px dashed var(--line); border-radius:8px; padding:8px 12px; margin:5px 0; font-size:13.5px; }
+.hot { cursor:pointer; }
+svg { max-width:100%; }
+.timer { font-size:22px; font-weight:800; color:var(--acc2); }
+.fillrow { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:7px 0; font-size:14.5px; }
+.fillrow input { width:150px; }
+.fillrow.good input { border-color:var(--ok); }
+.fillrow.bad input { border-color:var(--bad); }
+.bucket { min-height:74px; border:2px dashed var(--line); border-radius:12px; padding:8px; display:flex; gap:6px; flex-wrap:wrap; }
+.bucket.over { border-color:var(--acc2); }
+.chip { background:var(--pan2); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; color:#e9ecf1; }
+.chip.sel { border-color:var(--acc2); }
+.tray { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+.stat { text-align:center; background:var(--pan2); border:1px solid var(--line); border-radius:12px; padding:10px; }
+.stat b { display:block; font-size:20px; color:var(--acc2); }
+.stat small { color:var(--mut); font-size:11px; }
 </style>
 </head>
 <body>
-<div class="band">Игровой режим · профиль · опыт · звания · достижения</div>
+<div class="band">Игровой режим · кабинет · карта разряда · 7 мини-игр · достижения</div>
 <canvas id="fx"></canvas>
 <div class="wrap">
 <div class="crumb"><a href="index.html">← Карта пути</a> &nbsp;·&nbsp; <a href="r2.html">Разряд II</a></div>
 <h1>Тренажёр электромонтёра</h1>
-<p class="sub">Играем в вопросы экзамена, закрываем блоки разряда II, качаем профиль. Прогресс сохраняется в этом браузере — можно с телефона.</p>
-
+<p class="sub">Кабинет игрока, карта разряда и семь игр: викторина, инструмент, порядок действий, найди опасность, сортировка, спринт, ежедневный квест. Прогресс сохраняется в браузере — можно с телефона.</p>
+<div class="tabs" id="tabs"></div>
 <div id="app"></div>
 <div id="toasts"></div>
 </div>
-
 <script>
 /* ================= данные ================= */
 var RANKS = [
@@ -70,14 +105,14 @@ var RANKS = [
   [1200,"Разряд IV"],[2000,"Разряд V"],[3200,"Мастер цеха"]
 ];
 var BLOCKS = [
-  ["b1","Блок 1. Основы","Ток, напряжение, сопротивление, закон Ома"],
-  ["b2","Блок 2. Инструмент и измерения","Мультиметр, индикатор, что нельзя чем мерить"],
-  ["b3","Блок 3. Материалы и соединения","Провода, опрессовка, пайка, оконцевание"],
-  ["b4","Блок 4. Свет и розетки","Арматура, щитки, схема до восьми групп"],
-  ["b5","Блок 5. Машины и аппараты простые","Асинхронный двигатель, мегомметр"],
-  ["b6","Блок 6. Кабели и трассы","Разделка, трубы, заземляющие электроды"],
-  ["b7","Блок 7. Такелаж","Кран-балка, таля, центр тяжести"],
-  ["b8","Блок 8. Организация и безопасность","Отключение, проверка, наряд"]
+  ["b1","Блок 1. Основы","Ток, напряжение, сопротивление, закон Ома","⚡"],
+  ["b2","Блок 2. Инструмент и измерения","Мультиметр, индикатор, что нельзя чем мерить","🔧"],
+  ["b3","Блок 3. Материалы и соединения","Провода, опрессовка, пайка, оконцевание","🔩"],
+  ["b4","Блок 4. Свет и розетки","Арматура, щитки, схема до восьми групп","💡"],
+  ["b5","Блок 5. Машины и аппараты простые","Асинхронный двигатель, мегомметр","⚙️"],
+  ["b6","Блок 6. Кабели и трассы","Разделка, трубы, заземляющие электроды","🧵"],
+  ["b7","Блок 7. Такелаж","Кран-балка, таля, центр тяжести","🏗️"],
+  ["b8","Блок 8. Организация и безопасность","Отключение, проверка, наряд","🦺"]
 ];
 var QUIZ = [
   ["Каково основное требование к квалификации электромонтёра 2 разряда?",
@@ -117,53 +152,136 @@ var QUIZ = [
    ["Обычный плоский кабель","Силовые кабели с защитой от влаги","Любой кабель"],
    1,"Снаружи — мороз, влага, УФ: кабель с защищённой оболочкой."]
 ];
+var MATCH = [
+  ["Мультиметр","Измеряет напряжение, ток и сопротивление"],
+  ["Индикатор напряжения","Показывает, есть ли напряжение на контактах"],
+  ["Диэлектрическая отвертка","Работа изолированным инструментом"],
+  ["Стриппер","Снимает изоляцию, не задевая жилу"],
+  ["Клещи токовые","Мерят ток без разрыва цепи"],
+  ["Мегомметр","Мерят сопротивление изоляции"],
+  ["Плоскогубцы","Держат, гнут, режут"],
+  ["Динамометрический ключ","Затягивает крепёж с заданным моментом"]
+];
+var ORDER = ["Обесточить электроустановку","Заблокировать подачу: замок и плакат «Не включать»","Проверить отсутствие напряжения прибором","Наложить заземление, если требуется","Вывесить ограждение и приступать к работе"];
+var FILL = [
+  ["По закону Ома сила тока = U / ___","R","I = U/R. R — сопротивление."],
+  ["Вольтметр измеряет ___","напряжение","Вольты. Ток — амперметр, сопротивление — омметр."],
+  ["Мегомметр измеряет ___","сопротивление изоляции","Обмотка, ввод, кабель — сопротивление изоляции в МОм."],
+  ["Маркировка IP — это защита от ___","влаги и пыли","IP54 и выше — пыль и брызги."],
+  ["Низким считается напряжение до ___ В","1000","До 1000 В — низкое; выше — высокое."],
+  ["Предохранитель защищает цепь от ___","короткого замыкания","И от перегрузки вместе с автоматом."]
+];
+var SORTB1 = "СИЗ (защита человека)", SORTB2 = "Обычный инструмент";
+var SORT = [
+  ["Диэлектрические перчатки",0],["Ботики изоляционные",0],["Указатель напряжения",0],["Диэлектрический коврик",0],
+  ["Молоток слесарный",1],["Отвертка без изоляции",1],["Пассатижи без изолированных ручек",1],["Нож без изолированной ручки",1]
+];
+var SPRINT = [
+  ["Сопротивление измеряют в омах.",true],["Напряжение измеряют амперметром.",false],
+  ["Заземление нужно для безопасности.",true],["До 1000 В — высокое напряжение.",false],
+  ["Постоянный ток обозначают знаком «=».",true],["Переменный ток обозначают «≈».",true],
+  ["Перед работой надо только выключить выключатель.",false],["Плакат «Не включать» ставится всегда при блокировке.",true],
+  ["Клещи токовые разрывают цепь.",false],["IP54 — защита от пыли и брызг.",true],
+  ["Мультиметром можно мерить сопротивление.",true],["Спринт — это удар.",false]
+];
+var HOTSPOTS = [
+  [230,120,30,"Оголённый провод в клеммнике — попадание под напряжение"],
+  [330,190,30,"Залитая влаговая ниша — работа во влажном месте без защиты"],
+  [130,230,25,"Кабель с переломленной изоляцией"],
+  [400,90,25,"Снятая крышка клеммника"],
+  [250,290,25,"Инструмент лежит вблизи токоведущих частей без изоляции"]
+];
 var ACHS = [
   ["first","Первый шаг","Создан профиль"],
-  ["ohm","Знаток Ома","Верно отвечен вопрос про закон Ома"], // ставим флаг в квизе
-  ["teor","Теоретик","8+ верных ответов в одном тесте"],
-  ["perf","Идеальный проход","Все вопросы теста без ошибок"],
-  ["b1m","Разметчик","Блок 1 закрыт"],
-  ["b2m","Инструментальщик","Блок 2 закрыт"],
-  ["b3m","Соединитель","Блок 3 закрыт"],
-  ["b4m","Светчик","Блок 4 закрыт"],
-  ["b5m","Моторщик","Блок 5 закрыт"],
-  ["b6m","Кабельщик","Блок 6 закрыт"],
-  ["b7m","Такелажник","Блок 7 закрыт"],
-  ["b8m","По наряду","Блок 8 закрыт"],
+  ["ohm","Знаток Ома","Верно отвечен вопрос про закон Ома"],
+  ["teor","Теоретик","8+ верных ответов в викторине за круг"],
+  ["perf","Идеальный проход","Все вопросы круга без ошибок"],
+  ["b1m","Разметчик","Блок 1 закрыт"],["b2m","Инструментальщик","Блок 2 закрыт"],
+  ["b3m","Соединитель","Блок 3 закрыт"],["b4m","Светчик","Блок 4 закрыт"],
+  ["b5m","Моторщик","Блок 5 закрыт"],["b6m","Кабельщик","Блок 6 закрыт"],
+  ["b7m","Такелажник","Блок 7 закрыт"],["b8m","По наряду","Блок 8 закрыт"],
   ["r2done","РАЗРЯД II ОСВОЕН","Все восемь блоков разряда закрыты"],
-  ["streak2","Серия 2 дня","Заходил два дня подряд"]
+  ["streak2","Серия 2 дня","Заходил два дня подряд"],
+  ["matchok","Слесарь-универсал","Все 8 пар «инструмент — назначение»"],
+  ["orderok","По порядку","Порядок подготовки места собран без ошибок"],
+  ["fillok","Формулы","4+ пропусков закрыты верно"],
+  ["spotok","Острый глаз","Все 5 нарушений найдены"],
+  ["sortok","Разобрал по полкам","Сортировка без ошибок"],
+  ["sprintok","Спринтер","10+ верных в спринте"],
+  ["daily3","Квестоман","3 дня подряд закрыт ежедневный квест"],
+  ["allgames","Мастер игр","Все семь мини-игр пройдены"]
 ];
 var AVATARS = ["⚡","🔧","🛠️","💡","🔌","🚧"];
-
-/* ================= хранилище ================= */
-function load(){ try { return JSON.parse(localStorage.getItem("em_game_v1") || "{}"); } catch(e){ return {}; }
-}
+var GAMES = [
+  ["quiz","❓","Викторина","Реальные вопросы экзамена, 10 за круг, комбо и бонусы","+10 XP за ответ"],
+  ["match","🔧","Инструмент","Соедини инструмент с его назначением — 8 пар","+60 XP"],
+  ["order","📋","Порядок действий","Собери правильную последовательность подготовки места","+70 XP"],
+  ["fill","✏️","Пропуски","Заполни пропуски в формулах и правилах","+70 XP"],
+  ["spot","🔍","Найди опасность","На щитке спрятаны 5 нарушений — ткни в них","+80 XP"],
+  ["sort","🗄️","Сортировка","Разложи по полкам: СИЗ против обычного инструмента","+70 XP"],
+  ["sprint","⚡","Спринт 60 секунд","Успей ответить на максимум утверждений","+5 XP за верный"]
+];
+</script>
+<script>
+/* ================= хранилище (совместимо с прошлой версией) ================= */
+function load(){ try { return JSON.parse(localStorage.getItem("em_game_v1") || "{}"); } catch(e){ return {}; } }
 function save(s){ localStorage.setItem("em_game_v1", JSON.stringify(s)); }
 var S = load();
-S.xp = S.xp||0; S.blocks = S.blocks||{}; S.achs = S.achs||{}; S.streak = S.streak||{last:"",n:0};
+S.xp = S.xp||0; S.blocks = S.blocks||{}; S.achs = S.achs||{};
+S.streak = S.streak||{last:"",n:0};
+S.best = S.best||{}; S.games = S.games||{}; S.daily = S.daily||{day:"",id:null,done:false,streak:0};
+S.ui = S.ui||null;
 function persist(){ save(S); }
-function xpAdd(n){ var before = rankIdx(S.xp); S.xp += n; persist(); toast("+"+n+" XP"); if(rankIdx(S.xp)>before){ confetti(); toast("Новое звание: "+RANKS[rankIdx(S.xp)][1]+"!"); } render(); }
-function rankIdx(x){ var r=0; for(var i=0;i<RANKS.length;i++){ if(x>=RANKS[i][0]) r=i; } return r; }
+function xpAdd(n,quiet){ var before=rankIdx(S.xp); S.xp+=n; persist(); toast("+"+n+" XP"); if(rankIdx(S.xp)>before){ confetti(); toast("Новое звание: "+RANKS[rankIdx(S.xp)][1]+"!"); } if(!quiet) render(); }
+function rankIdx(x){ var r=0; for(var i=0;i<RANKS.length;i++) if(x>=RANKS[i][0]) r=i; return r; }
 function rankNext(x){ var n=RANKS[rankIdx(x)+1]; return n? (n[0]-x)+" XP до «"+n[1]+"»" : "максимум"; }
 function giveAch(id){ if(S.achs[id]) return; S.achs[id]=1; persist(); toast("🏅 Достижение: "+achName(id)); }
 
-/* ================= серия дней ================= */
-(function(){ var d=new Date().toISOString().slice(0,10); if(S.streak.last!==d){ var y=new Date(Date.now()-864e5).toISOString().slice(0,10); S.streak.n = (S.streak.last===y)? (S.streak.n+1) : 1; S.streak.last=d; persist(); } if(S.streak.n>=2) giveAch("streak2"); })();
+/* ================= серия дней и ежедневный квест ================= */
+(function(){
+  var d=new Date().toISOString().slice(0,10);
+  if(S.streak.last!==d){
+    var y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+    S.streak.n=(S.streak.last===y)?(S.streak.n+1):1; S.streak.last=d; persist();
+  }
+  if(S.streak.n>=2) giveAch("streak2");
+  if(S.daily.day!==d){
+    var pool=QUIZ.map(function(_,i){return i;});
+    S.daily={day:d,id:pool[Math.floor(Math.random()*pool.length)],done:false,streak:S.daily.streak||0}; persist();
+  }
+})();
 
 /* ================= утилиты ================= */
-function toast(t){ var d=document.createElement("div"); d.className="toast"; d.textContent=t; document.getElementById("toasts").appendChild(d); setTimeout(function(){ d.style.opacity=0; setTimeout(function(){d.remove();},400); },2600); }
-function confetti(){ var c=document.getElementById("fx"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight; var ps=[]; for(var i=0;i<120;i++) ps.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-11-3,c:["#ff7a1a","#ffb03a","#2fbf71","#5aa9ff"][i%4],s:5+Math.random()*6}); var t0=Date.now(); (function step(){ var g=x; g.clearRect(0,0,c.width,c.height); ps.forEach(function(p){ p.vy+=0.35; p.x+=p.vx; p.y+=p.vy; g.fillStyle=p.c; g.fillRect(p.x,p.y,p.s,p.s*0.6); }); if(Date.now()-t0<1600) requestAnimationFrame(step); else g.clearRect(0,0,c.width,c.height); })(); }
+function toast(t){ var d0=document.createElement("div"); d0.className="toast"; d0.textContent=t; document.getElementById("toasts").appendChild(d0); setTimeout(function(){ d0.style.opacity=0; setTimeout(function(){d0.remove();},400); },2600); }
+function confetti(){ var c=document.getElementById("fx"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight; var ps=[]; for(var i=0;i<130;i++) ps.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-11-3,c:["#ff7a1a","#ffb03a","#2fbf71","#5aa9ff"][i%4],s:5+Math.random()*6}); var t0=Date.now(); (function step(){ x.clearRect(0,0,c.width,c.height); ps.forEach(function(p){ p.vy+=0.35; p.x+=p.vx; p.y+=p.vy; x.fillStyle=p.c; x.fillRect(p.x,p.y,p.s,p.s*0.6); }); if(Date.now()-t0<1600) requestAnimationFrame(step); else x.clearRect(0,0,c.width,c.height); })(); }
 function achName(id){ for(var i=0;i<ACHS.length;i++) if(ACHS[i][0]===id) return ACHS[i][1]; return id; }
 function esc(s){ return String(s).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">"); }
-
-/* ================= экраны ================= */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+/* ================= оболочка: вкладки ================= */
+var TAB = S.tab || "home";
+function setTab(t){ TAB=t; S.tab=t; persist(); render(); }
+function renderTabs(){
+  var t=[["home","🏠 Кабинет"],["map","🗺️ Карта разряда"],["games","🎮 Игры"],["wall","🏅 Достижения"]];
+  return '<div class="tabs">'+t.map(function(x){ return '<button class="'+(TAB===x[0]?"on":"")+'" onclick="setTab(\''+x[0]+'\')">'+x[1]+'</button>'; }).join("")+'</div>';
+}
 function render(){
   var app=document.getElementById("app");
-  if(!S.profile){ app.innerHTML = screenCreate(); return; }
+  app.innerHTML = renderTabs();
+  if(!S.profile){ app.innerHTML += screenCreate(); return; }
+  if(GAME) { app.innerHTML += GAME_HTML(); return; }
+  if(TAB==="home") app.innerHTML += screenHome();
+  if(TAB==="map") app.innerHTML += screenMap();
+  if(TAB==="games") app.innerHTML += screenGames();
+  if(TAB==="wall") app.innerHTML += screenWall();
+}
+
+/* ================= кабинет ================= */
+function screenHome(){
   var pct=Math.min(100,Math.round(S.xp/RANKS[RANKS.length-1][0]*100));
   var cur=RANKS[rankIdx(S.xp)][1];
   var done=Object.keys(S.blocks).length;
-  var h = '<div class="card"><div class="row">'
+  var gamesPlayed=Object.keys(S.games||{}).length;
+  var h='<div class="card"><div class="row">'
     + '<div class="avatar">'+S.profile.av+'</div>'
     + '<div style="flex:1; min-width:220px">'
     + '<div class="rank">'+cur+'</div>'
@@ -172,14 +290,43 @@ function render(){
     + '</div>'
     + '<div class="streak">🔥 серия: '+S.streak.n+' дн.</div>'
     + '</div></div>';
-  h += '<div class="row">'
-    + '<a class="btn" href="javascript:void(0)" onclick="startQuiz()">▶ Тренажёр: вопросы экзамена</a>'
-    + '<a class="btn ghost" href="javascript:void(0)" onclick="toggleBlocks()">▦ Блоки разряда II ('+done+'/8)</a>'
-    + '<a class="btn ghost" href="javascript:void(0)" onclick="toggleAchs()">🏅 Достижения ('+Object.keys(S.achs).length+'/'+ACHS.length+')</a>'
+  h += '<div class="grid">'
+    + '<div class="stat"><b>'+S.xp+'</b><small>опыта</small></div>'
+    + '<div class="stat"><b>'+done+'/8</b><small>блоков</small></div>'
+    + '<div class="stat"><b>'+Object.keys(S.achs).length+'/'+ACHS.length+'</b><small>достижений</small></div>'
+    + '<div class="stat"><b>'+gamesPlayed+'/7</b><small>игр пройдено</small></div>'
     + '</div>';
-  if(S.ui==="blocks") h += screenBlocks();
-  if(S.ui==="achs") h += screenAchs();
-  app.innerHTML=h;
+  // ежедневный квест
+  var q=QUIZ[S.daily.id];
+  h += '<div class="card"><b>📅 Ежедневный квест — +30 XP</b>'
+    + '<p class="sub">'+(S.daily.done? "Сегодня закрыт. Возвращайся завтра — серия растёт." : "Один вопрос сегодня. Отвечай вдумчиво.")+'</p>';
+  if(!S.daily.done){
+    h += '<div class="q">'+esc(q[0])+'</div>'
+      + q[1].map(function(o,i){ return '<button class="opt" onclick="dailyAnswer('+i+')" id="d'+i+'">'+esc(o)+'</button>'; }).join("")
+      + '<p class="why" id="dwhy">'+esc(q[3])+'</p>';
+  }
+  h += '</div>';
+  h += '<div class="row">'
+    + '<a class="btn" href="javascript:void(0)" onclick="setTab(\'games\')">▶ Все игры</a>'
+    + '<a class="btn ghost" href="javascript:void(0)" onclick="setTab(\'map\')">🗺️ Карта разряда</a>'
+    + '</div>';
+  return h;
+}
+function dailyAnswer(i){
+  var q=QUIZ[S.daily.id];
+  if(S.daily.done) return;
+  S.daily.done=true;
+  var btns=document.querySelectorAll(".opt");
+  btns[q[2]].classList.add("good");
+  var w=document.getElementById("dwhy");
+  if(i===q[2]){
+    S.daily.streak++; persist(); xpAdd(30,true); confetti();
+    if(S.daily.streak>=3) giveAch("daily3");
+    toast("Квест закрыт! Серия: "+S.daily.streak);
+    if(q[1][0].indexOf("Ом")>=0||q[0].indexOf("Ом")>=0) giveAch("ohm");
+  } else { btns[i].classList.add("bad"); toast("Неверно. Завтра новый шанс."); persist(); }
+  if(w) w.style.display="block";
+  setTimeout(render,1800);
 }
 function screenCreate(){
   return '<div class="card"><b style="font-size:18px">Создай профиль игрока</b>'
@@ -193,55 +340,308 @@ function makeProfile(){
   var n=document.getElementById("pname").value.trim()||"Электромонтёр";
   S.profile={name:n, av:AVATARS[S.tmpAv||0]}; persist(); giveAch("first"); confetti(); render();
 }
-function screenBlocks(){
-  return '<div class="card"><b>Блоки разряда II — закрывай по мере готовности</b>'
-  + '<p class="sub">Отмечай блок после того, как ответил на его вопросы вслух и сделал практику. Каждый блок — 50 XP и своё достижение.</p>'
-  + '<div class="grid" style="margin-top:10px">'+BLOCKS.map(function(b){
+
+/* ================= карта разряда ================= */
+function screenMap(){
+  var done=Object.keys(S.blocks).length;
+  var next=null;
+  for(var i=0;i<BLOCKS.length;i++) if(!S.blocks[BLOCKS[i][0]]){ next=BLOCKS[i][0]; break; }
+  var h='<div class="card"><b>Карта разряда II — 8 узлов</b>'
+  + '<p class="sub">Отмечай блок после того, как ответил на его вопросы вслух и сделал практику. Каждый блок — 50 XP и своё достижение. Загляни в соответствующий раздел разряда: <a href="r2.html" style="color:var(--acc2)">страница II разряда</a>.</p>'
+  + '<div class="maprow" style="margin-top:10px">'+BLOCKS.map(function(b){
       var d=!!S.blocks[b[0]];
-      return '<label class="check '+(d?"done":"")+'"><input type="checkbox" '+(d?"checked":"")+' onchange="toggleBlock(\''+b[0]+'\')"><span><b>'+esc(b[1])+'</b><br><small style="color:var(--mut)">'+esc(b[2])+'</small></span></label>';
+      var cls=d?"done":(b[0]===next?"now":"");
+      return '<div class="node '+cls+'" onclick="toggleBlock(\''+b[0]+'\')"><span class="em">'+b[3]+'</span><span>'+esc(b[1].replace("Блок ","Б").replace(".",""))+'</span><span style="font-size:10px;color:var(--mut)">'+(d?"готово":"готов?")+'</span></div>';
     }).join("")+'</div></div>';
+  if(done===8) h += '<div class="card" style="border-color:var(--ok)"><b style="color:var(--ok)">РАЗРЯД II ОСВОЕН. Все восемь блоков закрыты.</b><p class="sub">Дальше — разряд III: страница в планах, а пока играй в тренажёры на удержание знаний.</p></div>';
+  return h;
 }
-function screenAchs(){
+function toggleBlock(id){ S.blocks[id]=!S.blocks[id]; persist(); if(S.blocks[id]){ giveAch(id+"m"); xpAdd(50); if(Object.keys(S.blocks).length===8) giveAch("r2done"); } render(); }
+
+/* ================= стена достижений ================= */
+function screenWall(){
   return '<div class="card"><b>Стена достижений</b><p class="sub">Золотые — заработаны. Серые — впереди.</p>'
   + '<div class="grid" style="margin-top:10px">'+ACHS.map(function(a){
       var d=!!S.achs[a[0]];
       return '<div class="badge '+(d?"":"lock")+'"><span class="ic">'+(d?"🏅":"🔒")+'</span><span><b>'+esc(a[1])+'</b><small>'+esc(a[2])+'</small></span></div>';
     }).join("")+'</div></div>';
 }
-function toggleBlocks(){ S.ui = S.ui==="blocks" ? null : "blocks"; persist(); render(); }
-function toggleAchs(){ S.ui = S.ui==="achs" ? null : "achs"; persist(); render(); }
-function toggleBlock(id){ S.blocks[id]=!S.blocks[id]; persist(); if(S.blocks[id]){ giveAch(id+"m"); xpAdd(50); if(Object.keys(S.blocks).length===8) giveAch("r2done"); } render(); }
 
-/* ================= тренажёр ================= */
+/* ================= хаб игр ================= */
+function screenGames(){
+  var h='<div class="card"><b>Мини-игры</b><p class="sub">Каждая игра даёт опыт и своё достижение. Пройди все семь — станешь Мастером игр.</p></div>';
+  h += GAMES.map(function(g){
+    var played = !!(S.games||{})[g[0]];
+    return '<div class="game" style="margin:10px 0"><span class="ic">'+g[1]+'</span>'
+      + '<div style="flex:1"><b>'+esc(g[2])+(played?' <span style="color:var(--ok);font-size:12px">✔ пройдена</span>':'')+'</b><small>'+esc(g[3])+'</small></div>'
+      + '<div style="text-align:right"><small class="xp">'+esc(g[4])+'</small><br><button class="btn small" style="margin-top:6px" onclick="openGame(\''+g[0]+'\')">Играть</button></div></div>';
+  }).join("");
+  return h;
+}
+function openGame(id){
+  GAME=id; S.games=S.games||{}; S.games[id]=1; persist();
+  var all=["quiz","match","order","fill","spot","sort","sprint"];
+  if(all.every(function(k){return S.games[k];})) giveAch("allgames");
+  render();
+}
+var GAME=null;
+function exitGame(){ GAME=null; render(); }
+</script>
+<script>
+/* ================= мини-игры ================= */
 var Q={order:[],i:0,ok:0,combo:0,answered:false};
 function startQuiz(){
-  Q.order=QUIZ.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}).slice(0,10);
-  Q.i=0; Q.ok=0; Q.combo=0; renderQuiz();
+  Q.order=shuffle(QUIZ.map(function(_,i){return i;})).slice(0,10);
+  Q.i=0; Q.ok=0; Q.combo=0; GAME="quiz"; render();
 }
-function renderQuiz(){
-  var app=document.getElementById("app");
+function g_quiz(){
   if(Q.i>=Q.order.length){ var perfect=Q.ok===Q.order.length; if(Q.ok>=8) giveAch("teor"); if(perfect) giveAch("perf");
-    app.innerHTML='<div class="card"><b style="font-size:20px">Результат: '+Q.ok+' / '+Q.order.length+'</b>'
-    + '<p class="sub">'+(perfect?"Идеально. Это уровень сдачи экзамена.":Q.ok>=8?"Хорошо — можно закрывать блоки.":"Перечитай страницы разряда и приходи снова.")+'</p>'
-    + '<button class="btn" onclick="startQuiz()">Ещё круг</button> <a class="btn ghost" href="javascript:void(0)" onclick="S.ui=null;render()">К профилю</a></div>';
-    if(perfect) confetti(); return; }
+    return '<div class="card"><b style="font-size:20px">Результат: '+Q.ok+' / '+Q.order.length+'</b>'
+    + '<p class="sub">'+(perfect?"Идеально. Это уровень сдачи экзамена.":Q.ok>=8?"Хорошо — можно закрывать блоки.":"Перечитай страницу разряда и приходи снова.")+'</p>'
+    + '<button class="btn" onclick="startQuiz()">Ещё круг</button> <button class="btn ghost" onclick="exitGame()">К играм</button></div>';
+  }
   var q=QUIZ[Q.order[Q.i]];
-  var h='<div class="card"><div class="row" style="justify-content:space-between"><small style="color:var(--mut)">Вопрос '+(Q.i+1)+' из '+Q.order.length+'</small><span class="xp">+'+(Q.ok>0?Q.ok*10:0)+' XP</span></div>'
+  return '<div class="card"><div class="row" style="justify-content:space-between"><small style="color:var(--mut)">Вопрос '+(Q.i+1)+' из '+Q.order.length+'</small><span class="xp">верно: '+Q.ok+'</span></div>'
   + '<div class="q">'+esc(q[0])+'</div>'
   + q[1].map(function(o,i){ return '<button class="opt" onclick="answer('+i+')" id="o'+i+'">'+esc(o)+'</button>'; }).join("")
-  + '<p class="why" id="why">'+esc(q[3])+'</p></div>';
-  app.innerHTML=h;
+  + '<p class="why" id="why">'+esc(q[3])+'</p>'
+  + '<div style="margin-top:8px"><button class="btn ghost small" onclick="exitGame()">← Выйти</button></div></div>';
 }
 function answer(i){
   var q=QUIZ[Q.order[Q.i]]; var w=document.getElementById("why");
   if(Q.answered) return; Q.answered=true;
   var btns=document.querySelectorAll(".opt");
   btns[q[2]].classList.add("good");
-  if(i===q[2]){ Q.ok++; Q.combo++; xpAdd(10 + (Q.combo>=3?5:0)); if(q[1][0].indexOf("Ом")>=0||q[0].indexOf("Ом")>=0) giveAch("ohm"); }
+  if(i===q[2]){ Q.ok++; Q.combo++; xpAdd(10 + (Q.combo>=3?5:0),true); if(q[1][0].indexOf("Ом")>=0||q[0].indexOf("Ом")>=0) giveAch("ohm"); }
   else { Q.combo=0; btns[i].classList.add("bad"); }
   w.style.display="block";
-  setTimeout(function(){ Q.answered=false; Q.i++; renderQuiz(); }, 1900);
+  setTimeout(function(){ Q.answered=false; Q.i++; render(); }, 1900);
 }
+
+var M={};
+function g_match(){
+  if(!M.init){
+    M.left=shuffle(MATCH.map(function(p,i){return i;}));
+    M.right=shuffle(MATCH.map(function(p,i){return i;}));
+    M.sel=null; M.done={}; M.err=0; M.init=true;
+  }
+  var h='<div class="card"><b>🔧 Инструмент — назначение</b><p class="sub">Выбери инструмент слева, потом его назначение справа. Ошибка — обе клетки дрогнут, это не страшно.</p>';
+  h += '<div class="paircol">';
+  h += '<div>'+MATCH.map(function(p,i){
+    var cls=M.done[i]?"ok":"";
+    return '<button class="pairbtn '+cls+'" '+(M.done[i]?"":"onclick=\"mSel("+i+")\"")+' id="ml'+i+'">'+esc(p[0])+'</button>';
+  }).join("")+'</div>';
+  h += '<div>'+MATCH.map(function(p,i){
+    var cls=M.done[i]?"ok":"";
+    return '<button class="pairbtn '+cls+'" '+(M.done[i]?"":"onclick=\"mTry("+i+")\"")+' id="mr'+i+'">'+esc(p[1])+'</button>';
+  }).join("")+'</div>';
+  h += '</div><div style="margin-top:10px"><small style="color:var(--mut)">Соединено: '+Object.keys(M.done).length+' / '+MATCH.length+'</small></div>';
+  if(Object.keys(M.done).length===MATCH.length){
+    h += '<div class="card" style="border-color:var(--ok);margin-top:10px"><b style="color:var(--ok)">Все пары собраны!</b><p class="sub">'+(M.err?"Ошибок: "+M.err+" — в следующий раз без них.":"Без единой ошибки. Это уровень.")+'</p><button class="btn" onclick="g_match_reset()">Ещё раз</button></div>';
+  }
+  h += '<div style="margin-top:8px"><button class="btn ghost small" onclick="exitGame()">← Выйти</button></div></div>';
+  return h;
+}
+function g_match_reset(){ M.init=false; render(); }
+function mSel(i){ M.sel=i; document.querySelectorAll('[id^=ml]').forEach(function(b){b.classList.remove("sel");}); document.getElementById("ml"+i).classList.add("sel"); }
+function mTry(j){
+  if(M.sel===null||M.sel===undefined){ toast("Сначала выбери инструмент слева"); return; }
+  if(M.sel===j){ M.done[j]=1; persist(); xpAdd(10); if(Object.keys(M.done).length===MATCH.length){ giveAch("matchok"); xpAdd(30); confetti(); toast("+30 XP финальный бонус"); } M.sel=null; render(); }
+  else { M.err++; var b=document.getElementById("mr"+j); b.classList.add("err"); var l=document.getElementById("ml"+M.sel); if(l) l.classList.add("err"); setTimeout(function(){ b.classList.remove("err"); if(l) l.classList.remove("err"); },420); }
+}
+
+var O={};
+function g_order(){
+  if(!O.init){ O.left=shuffle(ORDER.map(function(s,i){return i;})); O.built=[]; O.mistakes=0; O.done=false; O.init=true; }
+  var h='<div class="card"><b>📋 Порядок подготовки рабочего места</b><p class="sub">Нажми шаги по порядку — сверху вниз. Ошибаться можно: неверный шаг вернётся в список.</p>';
+  h += '<div class="ordlist" style="margin:10px 0">'+O.built.map(function(s,i){ return '<div>'+(i+1)+'. '+esc(ORDER[s])+'</div>'; }).join("")+(O.built.length===0?'<div style="color:var(--mut)">Пока пусто — начни с первого шага</div>':'')+'</div>';
+  h += O.left.map(function(s){ return '<button class="ordbtn" onclick="oTry('+s+')" id="ol'+s+'">'+esc(ORDER[s])+'</button>'; }).join("");
+  if(O.done){
+    h += '<div class="card" style="border-color:'+(O.mistakes?'var(--bad)':'var(--ok)')+';margin-top:10px"><b '+(O.mistakes?'style="color:var(--bad)"':'style="color:var(--ok)"')+'>'+(O.mistakes?"Собрано с ошибками: "+O.mistakes:"Собрано идеально!")+'</b><p class="sub">'+(O.mistakes?"Перечитай порядок ещё раз — он должен быть автоматизмом.":"Порядок отработан. Так и готовят место.")+'</p><button class="btn" onclick="g_order_reset()">Ещё раз</button></div>';
+  }
+  h += '<div style="margin-top:8px"><button class="btn ghost small" onclick="exitGame()">← Выйти</button></div></div>';
+  return h;
+}
+function g_order_reset(){ O.init=false; render(); }
+function oTry(step){
+  if(O.done) return;
+  if(step===O.built.length){
+    O.built.push(step);
+    var el=document.getElementById("ol"+step); if(el) el.classList.add("used");
+    if(O.built.length===ORDER.length){ O.done=true; persist(); if(!O.mistakes){ giveAch("orderok"); xpAdd(70,true); confetti(); } else xpAdd(20,true); }
+    render();
+  } else {
+    O.mistakes++;
+    var b=document.getElementById("ol"+step); b.classList.add("err");
+    setTimeout(function(){ b.classList.remove("err"); },420);
+    toast("Не этот шаг. Думай, что раньше.");
+  }
+}
+
+var F={};
+function g_fill(){
+  if(!F.init){ F.done={}; F.init=true; }
+  var h='<div class="card"><b>✏️ Пропуски</b><p class="sub">Впиши ответ и нажми «Проверить». Регистр не важен.</p>';
+  h += FILL.map(function(f,i){
+    var st=F.done[i];
+    return '<div class="fillrow '+(st==="ok"?"good":(st==="bad"?"bad":""))+'"><span style="flex:1;min-width:220px">'+esc(f[0])+'</span><input type="text" id="fi'+i+'" '+(st?"disabled":"")+' value="'+(st?esc(f[1]):"")+'" placeholder="ответ"></div>';
+  }).join("");
+  var okCount=Object.keys(F.done).filter(function(k){return F.done[k]==="ok";}).length;
+  h += '<div style="margin:10px 0"><small style="color:var(--mut)">Верно: '+okCount+' / '+FILL.length+'</small></div>';
+  h += '<button class="btn" onclick="fCheck()">Проверить всё</button>';
+  if(okCount>=4){ if(!F.awarded){ F.awarded=true; giveAch("fillok"); xpAdd(70,true); confetti(); } }
+  h += '<div style="margin-top:8px"><button class="btn ghost small" onclick="exitGame()">← Выйти</button></div></div>';
+  return h;
+}
+function fCheck(){
+  FILL.forEach(function(f,i){
+    if(F.done[i]) return;
+    var el=document.getElementById("fi"+i);
+    if(!el) return;
+    var v=el.value.trim().toLowerCase().replace(/\s+/g," ");
+    var a=f[1].toLowerCase();
+    F.done[i] = (v===a||v.replace(/ё/g,"е")===a)?"ok":"bad";
+    if(F.done[i]==="ok") xpAdd(10,true);
+  });
+  persist(); render();
+}
+
+var P={};
+function g_spot(){
+  if(!P.init){ P.found={}; P.wrong=0; P.init=true; }
+  var h='<div class="card"><b>🔍 Найди опасность</b><p class="sub">На незаконченном монтаже спрятаны 5 нарушений техники безопасности. Ткни в них. Промах — счёт ошибок, но не страшно.</p>';
+  h += '<svg viewBox="0 0 460 340" onclick="pMiss(event)" style="width:100%;background:#0b0d10;border:1px solid var(--line);border-radius:10px">';
+  // щит
+  h += '<rect x="40" y="40" width="380" height="260" rx="10" fill="#181b20" stroke="#2d3139" stroke-width="3"/>';
+  // шины
+  h += '<rect x="70" y="70" width="320" height="26" fill="#2d3139"/>';
+  h += '<text x="76" y="88" fill="#9aa3b0" font-size="13">сборные шины 380 В</text>';
+  // клеммник с оголённым проводом (hotspot 0)
+  h += '<rect x="200" y="100" width="120" height="46" fill="#1e2228" stroke="#3a3f4a"/>';
+  h += '<line x1="215" y1="105" x2="245" y2="140" stroke="#ff7a1a" stroke-width="3"/>';
+  // крышка снята (hotspot 3)
+  h += '<rect x="360" y="60" width="46" height="30" fill="#12151a" stroke="#3a3f4a" transform="rotate(25 383 75)"/>';
+  // кабель с переломом (hotspot 2)
+  h += '<path d="M60 300 Q110 250 150 235" stroke="#5aa9ff" stroke-width="6" fill="none"/>';
+  h += '<path d="M150 235 Q160 225 175 228" stroke="#0b0d10" stroke-width="3" fill="none"/>';
+  // влажная ниша (hotspot 1)
+  h += '<rect x="290" y="160" width="110" height="110" fill="#101820" stroke="#2d3139"/>';
+  h += '<text x="296" y="185" fill="#4a6b7a" font-size="11">ниша</text>';
+  // инструмент (hotspot 4)
+  h += '<rect x="220" y="270" width="70" height="14" rx="4" fill="#8a5a2b"/>';
+  h += '<text x="222" y="266" fill="#9aa3b0" font-size="10">инструмент</text>';
+  // декорации-ловушки
+  h += '<circle cx="120" cy="120" r="16" fill="none" stroke="#2d3139" stroke-width="2"/>';
+  h += '<circle cx="330" cy="270" r="16" fill="none" stroke="#2d3139" stroke-width="2"/>';
+  h += '<circle cx="80" cy="200" r="16" fill="none" stroke="#2d3139" stroke-width="2"/>';
+  // hotspots
+  HOTSPOTS.forEach(function(s,i){
+    var col=P.found[i]?"#2fbf71":"#ef4444";
+    h += '<circle class="hot" cx="'+s[0]+'" cy="'+s[1]+'" r="'+s[2]+'" fill="rgba(239,68,68,0.10)" stroke="'+col+'" stroke-width="2" stroke-dasharray="4 3" onclick="pTry('+i+')"/>';
+  });
+  h += '</svg>';
+  h += '<div style="margin:10px 0"><small style="color:var(--mut)">Найдено: '+Object.keys(P.found).length+' / '+HOTSPOTS.length+' · промахов: '+P.wrong+'</small></div>';
+  if(Object.keys(P.found).length===HOTSPOTS.length){
+    h += '<div class="card" style="border-color:var(--ok);margin-top:10px"><b style="color:var(--ok)">Все 5 нарушений найдены!</b><p class="sub">'+(P.wrong?"Промахов: "+P.wrong+". Внимательнее — на реальном объекте цена выше.":"Без промахов. Эта внимательность и есть профессия.")+'</p><button class="btn" onclick="g_spot_reset()">Ещё раз</button></div>';
+  }
+  h += '<div style="margin-top:8px"><button class="btn ghost small" onclick="exitGame()">← Выйти</button></div></div>';
+  return h;
+}
+function g_spot_reset(){ P.init=false; render(); }
+function pMiss(e){ if(e.target && e.target.classList && e.target.classList.contains("hot")) return; P.wrong++; toast("Мимо. Смотри ещё."); render(); }
+function pTry(i){
+  if(P.found[i]) return;
+  P.found[i]=1; persist(); toast("⚠ "+HOTSPOTS[i][3]);
+  if(Object.keys(P.found).length===HOTSPOTS.length){ giveAch("spotok"); xpAdd(80,true); confetti(); }
+  render();
+}
+
+var SO={};
+function g_sort(){
+  if(!SO.init){ SO.left=shuffle(SORT.map(function(s,i){return i;})); SO.pick=null; SO.result=null; SO.init=true; }
+  var h='<div class="card"><b>🗄️ Сортировка: СИЗ против обычного инструмента</b><p class="sub">Выбери предмет, затем полку, куда он едет. Проверь себя кнопкой.</p>';
+  h += '<div class="tray">'+SO.left.map(function(i){
+    var s=SORT[i];
+    return '<button class="chip" id="sl'+i+'" onclick="soPick('+i+')">'+esc(s[0])+'</button>';
+  }).join("")+'</div>';
+  h += '<div class="grid" style="grid-template-columns:1fr 1fr">';
+  h += '<div class="bucket" id="sb0" onclick="soPut(0)"><b style="font-size:13px;width:100%">'+esc(SORTB1)+'</b></div>';
+  h += '<div class="bucket" id="sb1" onclick="soPut(1)"><b style="font-size:13px;width:100%">'+esc(SORTB2)+'</b></div>';
+  h += '</div>';
+  h += '<div style="margin:10px 0"><small style="color:var(--mut)">Требуется: '+SORT.length+' · распределено: '+(SORT.length-SO.left.length)+'</small></div>';
+  h += '<button class="btn" onclick="soCheck()">Проверить</button>';
+  if(SO.result){
+    h += '<div class="card" style="border-color:'+(SO.result.ok===SORT.length?'var(--ok)':'var(--bad)')+';margin-top:10px"><b>Верно: '+SO.result.ok+' / '+SORT.length+'</b><p class="sub">'+(SO.result.ok===SORT.length?"Идеально. Знаешь, что защищает жизнь, а что — нет.":"Вспомни: СИЗ — то, что между тобой и напряжением.")+'</p><button class="btn" onclick="g_sort_reset()">Ещё раз</button></div>';
+  }
+  h += '<div style="margin-top:8px"><button class="btn ghost small" onclick="exitGame()">← Выйти</button></div></div>';
+  return h;
+}
+function g_sort_reset(){ SO.init=false; render(); }
+function soPick(i){ SO.pick=i; document.querySelectorAll('[id^=sl]').forEach(function(b){b.classList.remove("sel");}); document.getElementById("sl"+i).classList.add("sel"); }
+function soPut(b){
+  if(SO.pick===null||SO.pick===undefined){ toast("Сначала выбери предмет"); return; }
+  var el=document.getElementById("sl"+SO.pick); if(el) el.remove();
+  var cont=document.querySelector("#sb"+b);
+  var s=SORT[SO.pick];
+  var chip=document.createElement("button"); chip.className="chip"; chip.textContent=s[0];
+  chip.dataset.idx=SO.pick;
+  cont.appendChild(chip);
+  SO.left=SO.left.filter(function(x){return x!==SO.pick;});
+  SO.pick=null;
+}
+function soCheck(){
+  var ok=0;
+  [0,1].forEach(function(b){
+    document.querySelectorAll("#sb"+b+" .chip").forEach(function(c){
+      var i=parseInt(c.dataset.idx);
+      if(SORT[i][1]===b){ ok++; c.style.borderColor="var(--ok)"; } else c.style.borderColor="var(--bad)";
+    });
+  });
+  SO.result={ok:ok};
+  if(ok===SORT.length){ giveAch("sortok"); xpAdd(70,true); confetti(); }
+  render();
+}
+
+var SP={};
+function g_sprint(){
+  if(!SP.init){ SP.list=shuffle(SPRINT); SP.i=0; SP.ok=0; SP.t=60; SP.over=false; SP.init=true; SP.timer=setInterval(spTick,1000); }
+  if(SP.over){
+    return '<div class="card"><b style="font-size:20px">Спринт: '+SP.ok+' верных из '+(SP.i)+'</b>'
+    + '<p class="sub">'+(SP.ok>=10?"Скорость + точность. Это твой уровень.":SP.ok>=6?"Неплохо. Ещё круг — точнее.":"Перечитай основы и возвращайся.")+'</p>'
+    + '<button class="btn" onclick="g_sprint_reset()">Ещё раунд</button> <button class="btn ghost" onclick="exitGame()">К играм</button></div>';
+  }
+  var s=SP.list[SP.i];
+  return '<div class="card"><div class="row" style="justify-content:space-between"><span class="timer">⏱ '+SP.t+' с</span><span class="xp">верно: '+SP.ok+'</span></div>'
+  + '<div class="q" style="margin-top:10px">'+esc(s[0])+'</div>'
+  + '<button class="btn" onclick="spAnswer(true)">✔ Верно</button> '
+  + '<button class="btn ghost" onclick="spAnswer(false)">✘ Ложь</button>'
+  + '<div style="margin-top:8px"><button class="btn ghost small" onclick="spExit()">← Выйти</button></div></div>';
+}
+function spExit(){ clearInterval(SP.timer); SP.init=false; exitGame(); }
+function spTick(){ SP.t--; if(SP.t<=0){ SP.over=true; clearInterval(SP.timer); if(SP.ok>=10) giveAch("sprintok"); xpAdd(SP.ok*5,true); persist(); render(); return; } render(); }
+function spAnswer(v){
+  var s=SP.list[SP.i];
+  if(v===s[1]){ SP.ok++; xpAdd(5,true); }
+  SP.i++;
+  if(SP.i>=SP.list.length){ SP.over=true; clearInterval(SP.timer); if(SP.ok>=10) giveAch("sprintok"); xpAdd(SP.ok*5,true); persist(); render(); return; }
+  render();
+}
+function g_sprint_reset(){ SP.init=false; render(); }
+
+/* ================= сборка игры ================= */
+function GAME_HTML(){
+  var g=GAME;
+  var h="";
+  if(g==="quiz") h=g_quiz();
+  if(g==="match") h=g_match();
+  if(g==="order") h=g_order();
+  if(g==="fill") h=g_fill();
+  if(g==="spot") h=g_spot();
+  if(g==="sort") h=g_sort();
+  if(g==="sprint") h=g_sprint();
+  return h;
+}
+function renderSafe(){ try{ render(); }catch(e){ document.getElementById("app").innerHTML='<div class="card">Ошибка отрисовки: '+e.message+'</div>'; } }
 render();
 </script>
 </body>
