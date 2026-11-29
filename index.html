@@ -5,25 +5,196 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Электромонтёр — путь по разрядам. От 2-го к 5-му, от простого к сложному</title>
 <meta name="description" content="Система обучения профессии электромонтёр по разрядам: что должен уметь и знать, что спрашивают на экзамене, как учить по шагам. Источники — ЕТКС и программы профессионального обучения.">
-<link rel="stylesheet" href="style.css">
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#181b20; --panel2:#2d3139; --line:#2f343d;
+    --ink:#e9ecf1; --mut:#9aa3b0; --acc:#ff7a1a; --amb:#ffb03a; --grn:#2fbf71;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Segoe UI",Arial,sans-serif; font-size:16px; line-height:1.45; }
+  .wrap{ max-width:1060px; margin:0 auto; padding:0 16px 40px; }
+
+  /* ---- шапка ---- */
+  .band{ background:#000; color:#fff; text-align:center; padding:4px 8px;
+         font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+  .hero{ padding:26px 0 20px; }
+  .eyebrow{ font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+            color:var(--acc); margin:0 0 8px; }
+  h1{ font-size:30px; line-height:1.14; margin:0 0 10px; letter-spacing:.2px; }
+  .hook{ font-size:16px; color:var(--mut); max-width:760px; margin:0 0 18px; }
+  .hook b{ color:var(--ink); }
+
+  .doors{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 14px; }
+  @media (max-width:700px){ .doors{ grid-template-columns:1fr; } }
+  .door{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .door .k{ font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--mut); }
+  .door .t{ font-size:20px; font-weight:800; margin:4px 0 6px; }
+  .door .d{ font-size:14px; color:var(--mut); margin:0 0 14px; }
+  .btn{ display:inline-block; text-decoration:none; font-weight:800; font-size:16px;
+        padding:14px 18px; border-radius:12px; background:var(--acc); color:#181000; width:100%; text-align:center; }
+  .btn.grey{ background:var(--panel2); color:var(--ink); border:1px solid var(--line); }
+  .btn:active{ transform:translateY(1px); filter:brightness(.94); }
+
+  /* ---- живой профиль из тренажёра ---- */
+  .prof{ background:linear-gradient(180deg,#1b2027,#151920); border:1px solid var(--line);
+         border-radius:16px; padding:16px; margin:0 0 26px; }
+  .prof .head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 10px; }
+  .badge{ background:var(--acc); color:#181000; font-weight:800; font-size:14px;
+          padding:5px 12px; border-radius:999px; }
+  .badge.dim{ background:var(--panel2); color:var(--mut); }
+  .xp{ font-size:14px; color:var(--mut); }
+  .xp b{ color:var(--ink); font-size:16px; }
+  .bar{ height:12px; background:#000; border-radius:999px; overflow:hidden; border:1px solid var(--line); }
+  .bar > i{ display:block; height:100%; background:linear-gradient(90deg,var(--acc),var(--amb)); }
+  .next{ font-size:13px; color:var(--mut); margin:8px 0 0; }
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0; }
+  .chip{ font-size:13px; font-weight:700; background:var(--panel2); border:1px solid var(--line);
+         padding:6px 10px; border-radius:999px; color:var(--ink); }
+  .chip.g{ color:var(--grn); border-color:#1d5b3d; }
+
+  h2{ font-size:19px; text-transform:uppercase; letter-spacing:1px; margin:30px 0 12px;
+      padding-bottom:6px; border-bottom:2px solid var(--acc); }
+
+  /* ---- мини-игры ---- */
+  .games{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+  .g{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px;
+      text-decoration:none; color:var(--ink); display:block; }
+  .g:active{ filter:brightness(1.15); }
+  .g .e{ font-size:24px; }
+  .g .n{ font-weight:800; font-size:14px; margin:4px 0 2px; }
+  .g .s{ font-size:12px; color:var(--mut); }
+  .g .p{ font-size:12px; font-weight:800; color:var(--grn); margin-top:6px; }
+
+  /* ---- лестница разрядов ---- */
+  .ladder{ display:flex; flex-direction:column; gap:10px; }
+  .rung{ display:grid; grid-template-columns:74px 1fr; gap:12px; background:var(--panel);
+         border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .rung.here{ border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset; }
+  .rung.done{ opacity:.72; }
+  .rung .num{ background:var(--panel2); border:1px solid var(--line); border-radius:12px;
+              display:flex; flex-direction:column; align-items:center; justify-content:center;
+              padding:8px 4px; text-align:center; }
+  .rung.here .num{ background:var(--acc); border-color:var(--acc); }
+  .rung .num b{ font-size:15px; font-weight:800; line-height:1.1; }
+  .rung.here .num b{ color:#181000; }
+  .rung .num span{ font-size:10px; color:var(--mut); letter-spacing:.5px; margin-top:3px; }
+  .rung.here .num span{ color:#181000; }
+  .rung .t{ font-size:17px; font-weight:800; margin:0 0 4px; }
+  .rung .d{ font-size:13.5px; color:var(--mut); margin:0 0 10px; }
+  .rung .row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .rung .thr{ font-size:12px; font-weight:800; color:var(--amb); background:#241a08;
+              border:1px solid #4a3410; padding:4px 9px; border-radius:999px; }
+  .rung .go{ font-size:13px; font-weight:800; padding:8px 14px; border-radius:10px;
+             text-decoration:none; background:var(--panel2); color:var(--ink); border:1px solid var(--line); }
+  .rung.here .go, .rung .go.primary{ background:var(--acc); color:#181000; border-color:var(--acc); }
+
+  /* ---- метод ---- */
+  .steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .step{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13.5px; }
+  .step b{ display:block; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--acc); margin-bottom:4px; }
+  .step span{ color:var(--mut); }
+
+  .srcs{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .srcs ul{ margin:0; padding-left:18px; }
+  .srcs li{ margin:6px 0; font-size:14px; color:var(--mut); }
+  .srcs li b{ color:var(--ink); }
+  .note{ font-size:12.5px; color:var(--mut); margin-top:22px; border-top:1px solid var(--line); padding-top:12px; }
+  footer{ background:#000; color:#8d95a1; text-align:center; font-size:12px; padding:16px; margin-top:26px; }
+  footer b{ color:var(--ink); }
+</style>
 </head>
 <body>
 <div class="band">Учебный путь электромонтёра · разряды II → V · от простого к сложному</div>
 <div class="wrap">
-  <h1>Электромонтёр — путь по разрядам</h1>
-  <p class="lead">Как в школе: сначала второй класс, потом третий, четвёртый, пятый. Только вместо классов — разряды. На каждом уровне три вещи: <b>что должен уметь</b> (характеристика работ), <b>что должен знать</b> (теория), <b>что спросят на экзамене</b> (реальные вопросы из программ профобучения). Всё строится на официальных источниках — ЕТКС (выпуск 41, §348) и программах профессиональной подготовки по профессии 19861.</p>
-  <p class="src">Электробезопасность и охрана труда внутри разрядов — только как часть профессии; отдельным разделом здесь не выносятся.</p>
-  <div class="btnrow" style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
-    <a class="btn" href="game.html" style="background:#ff7a1a;border-color:#ff7a1a;color:#181000">▶ Играть: тренажёр с профилем, опытом и достижениями</a>
+
+  <div class="hero">
+    <p class="eyebrow">Электромонтёр · ремонт электрооборудования</p>
+    <h1>Путь по разрядам: от второго до пятого</h1>
+    <p class="hook">Как в школе: второй класс, потом третий, четвёртый, пятый — только вместо классов <b>разряды</b>. На каждом уровне три вещи: <b>что должен уметь</b>, <b>что должен знать</b> и <b>что спросят на экзамене</b>. Материал собран из официальных источников — ЕТКС и программ профобучения. Прогресс в тренажёре сохраняется в браузере: можно с телефона.</p>
   </div>
 
-  <h2>Карта пути</h2>
-  <div class="grid">
-    <div class="lvl cur"><span class="n">РАЗРЯД II</span><div class="t">Начинающий</div><div class="d">Несложный ремонт узлов двигателей и аппаратов, простая осветительная арматура, распределительные коробки и щитки, пайка, мегомметр. Учим основы электротехники + руки.</div><a class="go" href="r2.html">Открыть разряд II</a></div>
-    <div class="lvl"><span class="n">РАЗРЯД III</span><div class="t">Уверенный</div><div class="d">Средний ремонт машин и аппаратов до 10 кВ, кабели до 10 кВ, подшипники, полный ремонт трансформаторов до 10 кВ, чтение схем, приборы.</div><a class="go" href="r3.html">Открыть разряд III</a></div>
-    <div class="lvl"><span class="n">РАЗРЯД IV</span><div class="t">Сложный ремонт</div><div class="d">Капитальный ремонт до 10 кВ, кабельные сети до 35 кВ, скрытые проводки, трансформаторы 35–110 кВ, релейная защита, схемы станков и кранов.</div><a class="go" href="r4.html">Открыть разряд IV</a></div>
-    <div class="lvl"><span class="n">РАЗРЯД V</span><div class="t">Высокая квалификация</div><div class="d">Высоковольтные машины свыше 10 кВ, автоматика и телемеханика, сети свыше 35 кВ, балансировка роторов, трансформаторы свыше 110 кВ, пробные пуски.</div><a class="go" href="r5.html">Открыть разряд V</a></div>
-    <div class="lvl"><span class="n">ПОТОМ</span><div class="t">Разряд VI</div><div class="d">Особо сложные и экспериментальные машины, ЧПУ, сложные защиты, комплексные испытания. Потребуется среднее специальное образование.</div><a class="go" href="r5.html# VI">В планах — после V</a></div>
+  <!-- живой профиль: та же память, что у тренажёра -->
+  <section class="prof" id="prof">
+    <div class="head">
+      <span class="badge" id="rankName">Стажёр</span>
+      <span class="xp" id="xpLine"><b>0</b> XP</span>
+      <span class="badge dim" id="blocksChip">0 из 8 блоков закрыто</span>
+    </div>
+    <div class="bar"><i id="bar" style="width:0%"></i></div>
+    <p class="next" id="nextLine">Начни с тренажёра: первый блок занимает минут пятнадцать.</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div class="doors">
+    <div class="door">
+      <div class="k">Практика</div>
+      <div class="t">Тренажёр электромонтёра</div>
+      <p class="d">Кабинет игрока, карта разряда и семь мини-игр: викторина, инструмент, порядок действий, найди опасность, сортировка, спринт, ежедневный квест. Опыт, звания и достижения.</p>
+      <a class="btn" href="game.html">▶ Открыть тренажёр</a>
+    </div>
+    <div class="door">
+      <div class="k">Теория</div>
+      <div class="t">Учебник по разрядам</div>
+      <p class="d">Пять страниц — от разряда II до V. Внутри каждой: характеристики работ, что должен знать, экзаменационные вопросы и видео по темам блоков.</p>
+      <a class="btn grey" href="r2.html">Открыть разряд II</a>
+    </div>
+  </div>
+
+  <h2>Семь мини-игр — считай, интересно ли</h2>
+  <div class="games">
+    <a class="g" href="game.html"><div class="e">❓</div><div class="n">Викторина</div><div class="s">Вопросы из экзаменационных билетов</div><div class="p">+70 XP</div></a>
+    <a class="g" href="game.html"><div class="e">🔧</div><div class="n">Инструмент</div><div class="s">Какой прибор к какому делу</div><div class="p">+60 XP</div></a>
+    <a class="g" href="game.html"><div class="e">🧭</div><div class="n">Порядок действий</div><div class="s">Собери последовательность работы</div><div class="p">+75 XP</div></a>
+    <a class="g" href="game.html"><div class="e">⚠️</div><div class="n">Найди опасность</div><div class="s">Пять нарушений спрятаны на щитке</div><div class="p">+80 XP</div></a>
+    <a class="g" href="game.html"><div class="e">🗄️</div><div class="n">Сортировка</div><div class="s">Что к СИЗ, что к обычному инструменту</div><div class="p">+70 XP</div></a>
+    <a class="g" href="game.html"><div class="e">⚡</div><div class="n">Спринт 60 секунд</div><div class="s">Успей ответить на максимум</div><div class="p">+5 XP за верный</div></a>
+    <a class="g" href="game.html"><div class="e">📅</div><div class="n">Ежедневный квест</div><div class="s">Одно задание в день, серия дней</div><div class="p">серия + streak</div></a>
+    <a class="g" href="game.html"><div class="e">🏆</div><div class="n">Достижения</div><div class="s">Звания от стажёра до мастера цеха</div><div class="p">7 ступеней</div></a>
+  </div>
+
+  <h2>Карта пути — пять разрядов</h2>
+  <div class="ladder" id="ladder">
+    <div class="rung" data-xp="300">
+      <div class="num"><b>РАЗРЯД II</b><span>база</span></div>
+      <div>
+        <p class="t">Начинающий</p>
+        <p class="d">Несложный ремонт узлов двигателей и аппаратов, простая осветительная арматура, распределительные коробки и щитки, пайка, мегомметр. Учим основы электротехники + руки.</p>
+        <div class="row"><span class="thr">300 XP в тренажёре</span><a class="go primary" href="r2.html">Открыть разряд II</a></div>
+      </div>
+    </div>
+    <div class="rung" data-xp="700">
+      <div class="num"><b>РАЗРЯД III</b><span>уверенный</span></div>
+      <div>
+        <p class="t">Уверенный</p>
+        <p class="d">Средний ремонт машин и аппаратов до 10 кВ, кабели до 10 кВ, подшипники, полный ремонт трансформаторов до 10 кВ, чтение схем, приборы.</p>
+        <div class="row"><span class="thr">700 XP в тренажёре</span><a class="go" href="r3.html">Открыть разряд III</a></div>
+      </div>
+    </div>
+    <div class="rung" data-xp="1200">
+      <div class="num"><b>РАЗРЯД IV</b><span>сложный</span></div>
+      <div>
+        <p class="t">Сложный ремонт</p>
+        <p class="d">Капитальный ремонт до 10 кВ, кабельные сети до 35 кВ, скрытые проводки, трансформаторы 35–110 кВ, релейная защита, схемы станков и кранов.</p>
+        <div class="row"><span class="thr">1200 XP в тренажёре</span><a class="go" href="r4.html">Открыть разряд IV</a></div>
+      </div>
+    </div>
+    <div class="rung" data-xp="2000">
+      <div class="num"><b>РАЗРЯД V</b><span>высший</span></div>
+      <div>
+        <p class="t">Высокая квалификация</p>
+        <p class="d">Высоковольтные машины свыше 10 кВ, автоматика и телемеханика, сети свыше 35 кВ, балансировка роторов, трансформаторы свыше 110 кВ, пробные пуски.</p>
+        <div class="row"><span class="thr">2000 XP в тренажёре</span><a class="go" href="r5.html">Открыть разряд V</a></div>
+      </div>
+    </div>
+    <div class="rung" data-xp="99999">
+      <div class="num"><b>ПОТОМ</b><span>после V</span></div>
+      <div>
+        <p class="t">Разряд VI</p>
+        <p class="d">Особо сложные и экспериментальные машины, ЧПУ, сложные защиты, комплексные испытания. Потребуется среднее специальное образование.</p>
+        <div class="row"><span class="thr">в планах</span><a class="go" href="r5.html">Смотреть разряд V</a></div>
+      </div>
+    </div>
   </div>
 
   <h2>Как заниматься</h2>
@@ -37,14 +208,71 @@
   </div>
 
   <h2>Источники материала</h2>
-  <ul class="plain">
-    <li><b>ЕТКС</b> (Единый тарифно-квалификационный справочник), выпуск 41, §348 «Электромонтёр по ремонту электрооборудования» — характеристики работ и «должен знать» по каждому разряду.</li>
-    <li><b>Программа профессионального обучения</b> по профессии 19861 «Электромонтёр по ремонту и обслуживанию электрооборудования» (2 и 3 разряд) — перечни вопросов квалификационных экзаменов и экзаменационные билеты.</li>
-    <li><b>Типовое задание промежуточной аттестации</b> по программе 2 разряда — тестовые вопросы по основам электричества и введению в профессию.</li>
-  </ul>
+  <div class="srcs">
+    <ul>
+      <li><b>ЕТКС</b> (Единый тарифно-квалификационный справочник), выпуск 41, §348 «Электромонтёр по ремонту электрооборудования» — характеристики работ и «должен знать» по каждому разряду.</li>
+      <li><b>Программа профессионального обучения</b> по профессии 19861 «Электромонтёр по ремонту и обслуживанию электрооборудования» (2 и 3 разряд) — перечни вопросов квалификационных экзаменов и экзаменационные билеты.</li>
+      <li><b>Типовое задание промежуточной аттестации</b> по программе 2 разряда — тестовые вопросы по основам электричества и введению в профессию.</li>
+    </ul>
+  </div>
 
-  <p class="note">Материалы носят учебный характер и опираются на официальные справочники и программы. Для конкретного оборудования работай по его паспорту и инструкциям по охране труда.</p>
+  <p class="note">Электробезопасность и охрана труда внутри разрядов — только как часть профессии; отдельным разделом здесь не выносятся. Материалы носят учебный характер и опираются на официальные справочники и программы. Для конкретного оборудования работай по его паспорту и инструкциям по охране труда.</p>
 </div>
 <footer><b>Путь электромонтёра по разрядам</b> · II → III → IV → V · материалы систематизированы из официальных источников</footer>
+
+<script>
+(function(){
+  var RANKS = [[0,"Стажёр"],[100,"Помощник"],[300,"Разряд II"],[700,"Разряд III"],
+               [1200,"Разряд IV"],[2000,"Разряд V"],[3200,"Мастер цеха"]];
+  var TOTAL_BLOCKS = 8;
+  var S = {};
+  try { S = JSON.parse(localStorage.getItem("em_game_v1") || "{}"); } catch(e) {}
+  var xp = S.xp || 0;
+  var blocks = S.blocks || {};
+  var achs = S.achs || {};
+  var streakN = (S.streak && S.streak.n) || 0;
+
+  function rankIdx(x){ var r=0; for(var i=0;i<RANKS.length;i++) if(x>=RANKS[i][0]) r=i; return r; }
+
+  var idx = rankIdx(xp);
+  var cur = RANKS[idx], nxt = RANKS[idx+1];
+  var pct = nxt ? Math.round(((xp - cur[0]) / (nxt[0] - cur[0])) * 100) : 100;
+  if (pct < 0) pct = 0; if (pct > 100) pct = 100;
+
+  document.getElementById("rankName").textContent = cur[1];
+  document.getElementById("xpLine").innerHTML = "<b>" + xp + "</b> XP";
+  document.getElementById("bar").style.width = pct + "%";
+
+  var doneBlocks = 0;
+  for (var k in blocks) { if (blocks[k] && blocks[k].done) doneBlocks++; }
+  document.getElementById("blocksChip").textContent = doneBlocks + " из " + TOTAL_BLOCKS + " блоков закрыто";
+
+  if (xp > 0 && nxt) {
+    document.getElementById("nextLine").textContent = (nxt[0] - xp) + " XP до звания «" + nxt[1] + "»";
+  } else if (xp > 0) {
+    document.getElementById("nextLine").textContent = "Максимальное звание достигнуто — «Мастер цеха».";
+  }
+
+  var chips = [];
+  if (streakN > 0) chips.push('<span class="chip g">🔥 ' + streakN + ' дней подряд</span>');
+  var achN = 0; for (var a in achs) if (achs[a]) achN++;
+  chips.push('<span class="chip">🏆 достижений: ' + achN + '</span>');
+  if (doneBlocks > 0) chips.push('<span class="chip">📚 пройдено блоков: ' + doneBlocks + '</span>');
+  if (S.daily && S.daily.done) chips.push('<span class="chip g">📅 квест дня выполнен</span>');
+  document.getElementById("chips").innerHTML = chips.join("");
+
+  // подсветка текущей ступени: звание из RANKS (Стажёр/Помощник идут перед разрядом II)
+  // лестница начинается с разряда II, поэтому сдвиг на 2 позиции
+  var rungs = document.querySelectorAll("#ladder .rung");
+  var cur = idx - 2;
+  if (cur < 0) cur = 0;
+  if (cur > rungs.length - 1) cur = rungs.length - 1;
+  for (var i = 0; i < rungs.length; i++) {
+    var need = parseInt(rungs[i].getAttribute("data-xp"), 10);
+    if (i === cur) { rungs[i].classList.add("here"); }
+    else if (xp >= need && need !== 99999) { rungs[i].classList.add("done"); }
+  }
+})();
+</script>
 </body>
 </html>
